@@ -11,9 +11,10 @@ I’m a software engineer working on maps, routing, and machine learning. In RES
 
 ## Hackathon results
 
-- **2nd place · Cognithon**, IIIT Bhagalpur.
-- **National finalist · India Innovates**, for disaster relief technology.
-- **Semifinalist · Flipkart GRiD**, engineering track.
+<picture>
+  <source media="(max-width: 767px)" srcset="./assets/honours-mobile.svg">
+  <img src="./assets/honours.svg" width="896" alt="Cognithon at IIIT Bhagalpur — 2nd place. India Innovates — national finalist for disaster relief technology. Flipkart GRiD — engineering track semifinalist.">
+</picture>
 
 ## What I’ve shipped
 
@@ -41,6 +42,16 @@ Built for HackMatrix 2.0 at IIT Patna. It uses OCR and NLP to turn scanned lab r
 
 ## Tech stack
 
+<picture>
+  <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/toolkit-mobile.svg#still">
+  <source media="(max-width: 767px)" srcset="./assets/toolkit-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/toolkit.svg#still">
+  <img src="./assets/toolkit.svg" width="896" alt="My toolkit across languages, web and maps, APIs, spatial data, machine learning, and retrieval. The full tool list follows.">
+</picture>
+
+<details>
+<summary>Tech stack in plain text</summary>
+
 | Area | Tools I use |
 | --- | --- |
 | Languages | Python, TypeScript, JavaScript, SQL, C++, Java |
@@ -50,10 +61,17 @@ Built for HackMatrix 2.0 at IIT Patna. It uses OCR and NLP to turn scanned lab r
 | Machine learning and vision | scikit-learn, PyTorch, TensorFlow, OpenCV, NumPy, pandas |
 | Language models and retrieval | Transformers, LangChain |
 
+</details>
+
 I keep smaller language experiments in my [Python](https://github.com/xnacro/Python-Playground), [JavaScript](https://github.com/xnacro/Javascript-Playground), and [Java](https://github.com/xnacro/Java-Playground) playgrounds.
 
 ## Contact
 
-For engineering roles, hackathons, or questions about a project, email me at [businessofficialtech@gmail.com](mailto:businessofficialtech@gmail.com).
+Have an engineering role in mind, a hackathon team to form, or a question about how RESQ handles routing? I’d be glad to hear from you.
 
-[LinkedIn](https://linkedin.com/in/prince-tiwari-727375328) · [GitHub](https://github.com/xnacro) · [Instagram](https://instagram.com/am_princetiwari)
+<p>
+  <a href="mailto:businessofficialtech@gmail.com"><img src="./assets/email-prince.svg" width="170" height="46" alt="Email Prince"></a>
+  <a href="https://linkedin.com/in/prince-tiwari-727375328"><img src="./assets/linkedin-prince.svg" width="170" height="46" alt="Connect with Prince on LinkedIn"></a>
+</p>
+
+[businessofficialtech@gmail.com](mailto:businessofficialtech@gmail.com) · [GitHub](https://github.com/xnacro) · [Instagram](https://instagram.com/am_princetiwari)

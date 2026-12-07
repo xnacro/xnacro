@@ -27,7 +27,7 @@
       padding: 24px 16px 48px;
     }
 
-    img {
+    picture img {
       display: block;
       width: 100%;
       height: auto;
@@ -40,6 +40,9 @@
       line-height: 1.25;
     }
 
+    a img { vertical-align: middle; margin-bottom: 4px; max-width: 100%; }
+    summary { cursor: pointer; }
+    details { margin: 12px 0; }
     a { color: var(--link); }
     table { border-collapse: collapse; }
     th, td { border: 1px solid var(--border); padding: 6px 12px; text-align: left; }
@@ -61,11 +64,10 @@
 
     <h2>Hackathon results</h2>
 
-    <ul>
-      <li><strong>2nd place · Cognithon</strong>, IIIT Bhagalpur.</li>
-      <li><strong>National finalist · India Innovates</strong>, for disaster relief technology.</li>
-      <li><strong>Semifinalist · Flipkart GRiD</strong>, engineering track.</li>
-    </ul>
+    <picture>
+  <source media="(max-width: 767px)" srcset="./assets/honours-mobile.svg">
+  <img src="./assets/honours.svg" width="896" alt="Cognithon at IIIT Bhagalpur — 2nd place. India Innovates — national finalist for disaster relief technology. Flipkart GRiD — engineering track semifinalist.">
+</picture>
 
     <h2>What I’ve shipped</h2>
 
@@ -95,7 +97,15 @@
 
     <h2>Tech stack</h2>
 
-    <table>
+    <picture>
+  <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/toolkit-mobile.svg#still">
+  <source media="(max-width: 767px)" srcset="./assets/toolkit-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/toolkit.svg#still">
+  <img src="./assets/toolkit.svg" width="896" alt="My toolkit across languages, web and maps, APIs, spatial data, machine learning, and retrieval. The full tool list follows.">
+</picture>
+    <details>
+      <summary>Tech stack in plain text</summary>
+      <table>
       <thead><tr><th>Area</th><th>Tools I use</th></tr></thead>
       <tbody>
         <tr><td>Languages</td><td>Python, TypeScript, JavaScript, SQL, C++, Java</td></tr>
@@ -106,14 +116,18 @@
         <tr><td>Language models and retrieval</td><td>Transformers, LangChain</td></tr>
       </tbody>
     </table>
+    </details>
 
     <p>I keep smaller language experiments in my <a href="https://github.com/xnacro/Python-Playground">Python</a>, <a href="https://github.com/xnacro/Javascript-Playground">JavaScript</a>, and <a href="https://github.com/xnacro/Java-Playground">Java</a> playgrounds.</p>
 
     <h2>Contact</h2>
 
-    <p>For engineering roles, hackathons, or questions about a project, email me at <a href="mailto:businessofficialtech@gmail.com">businessofficialtech@gmail.com</a>.</p>
-
-    <p><a href="https://linkedin.com/in/prince-tiwari-727375328">LinkedIn</a> · <a href="https://github.com/xnacro">GitHub</a> · <a href="https://instagram.com/am_princetiwari">Instagram</a></p>
+    <p>Have an engineering role in mind, a hackathon team to form, or a question about how RESQ handles routing? I’d be glad to hear from you.</p>
+    <p>
+  <a href="mailto:businessofficialtech@gmail.com"><img src="./assets/email-prince.svg" width="170" height="46" alt="Email Prince"></a>
+  <a href="https://linkedin.com/in/prince-tiwari-727375328"><img src="./assets/linkedin-prince.svg" width="170" height="46" alt="Connect with Prince on LinkedIn"></a>
+</p>
+    <p><a href="mailto:businessofficialtech@gmail.com">businessofficialtech@gmail.com</a> · <a href="https://github.com/xnacro">GitHub</a> · <a href="https://instagram.com/am_princetiwari">Instagram</a></p>
   </main>
 </body>
 </html>

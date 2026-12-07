@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { buildProfileSections } from './build_profile_sections.mjs';
 
 const assets = new URL('./assets/', import.meta.url);
 const portrait = (await readFile(new URL('mine.webp', assets))).toString('base64');
@@ -167,6 +168,7 @@ function renderProfile({ width, height, stage, pass, content, headingSize }, tim
 }
 
 const timelineMarkup = timeline();
+await buildProfileSections(assets);
 await Promise.all(layouts.map(layout =>
   writeFile(new URL(layout.file, assets), renderProfile(layout, timelineMarkup)),
 ));
