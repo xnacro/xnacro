@@ -1,117 +1,25 @@
-<div align="center">
+<picture>
+  <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/id-dashboard-mobile.svg#still">
+  <source media="(max-width: 767px)" srcset="./assets/id-dashboard-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/id-dashboard.svg#still">
+  <img src="./assets/id-dashboard.svg" width="896" alt="Prince Tiwari’s builder pass and timeline. 2024: full-stack development. 2025: applied machine learning and hackathons. 2026: second at Cognithon, finalist at India Innovates, and semifinalist at Flipkart GRiD. Now: building SurakshaAI.">
+</picture>
 
-<!-- =========================================================================
-     01 // HERO — IDENTITY & POSITIONING
-     ========================================================================= -->
-<a href="https://github.com/xnacro">
-  <img src="./assets/hero.svg?v=4" width="100%" alt="Prince Tiwari — Software Engineer & Builder" />
-</a>
+# Prince Tiwari
 
-<br/><br/>
+I build web apps and work on problems involving maps, routing, and machine learning. My current project is [SurakshaAI](https://surakshaai.org/), a platform for mapping incidents and assessing local risks.
 
-<!-- =========================================================================
-     02 // RECOGNITION — VERIFIED RECOGNITION
-     ========================================================================= -->
-<img src="./assets/achievements.svg?v=4" width="100%" alt="02 // Verified Recognition — Cognithon 2nd, India Innovates Finalist, Flipkart GRiD Semi-Finalist, Surakshaai.org" />
+[LinkedIn](https://linkedin.com/in/prince-tiwari-727375328) · [Instagram](https://instagram.com/am_princetiwari) · [Email](mailto:businessofficialtech@gmail.com)
 
-<br/><br/>
+## Proof of work
 
-<!-- =========================================================================
-     03 // CURRENT STATE — NOW BUILDING
-     ========================================================================= -->
-<img src="./assets/current-build.svg?v=4" width="100%" alt="03 // Now Building — SurakshaAI Platform Sprint" />
+- **[RESQ](https://github.com/xnacro/RESQ)** — Routes disaster relief around road hazards using Valhalla and PostGIS.
+- **[GridShare](https://github.com/xnacro/GridShare)** — A microgrid coordination prototype.
+- **[MednormAI](https://github.com/xnacro/MednormAI)** — Turns scanned clinical documents into structured records using OCR and NLP. Built for HackMatrix 2.0 at IIT Patna.
+- **[OpenRAG](https://github.com/xnacro/OpenRAG)** — An experiment in semantic search.
+- **[TransitOps](https://github.com/xnacro/TransitOps)** — Tracks vehicles, trips, and maintenance. Built for the Odoo Hackathon.
+- **[Caralays](https://github.com/xnacro/Caralays)** — A playground for experimenting with WebRTC, WebSockets, and Socket.IO.
 
-<br/><br/>
+## Language playgrounds
 
-<!-- =========================================================================
-     04 // FLAGSHIP SYSTEM — SURAKSHAAI
-     ========================================================================= -->
-<a href="https://github.com/xnacro/SurakshaAI">
-  <img src="./assets/flagship.svg?v=4" width="100%" alt="04 // Flagship System — SurakshaAI Real-Time Safety Intelligence Platform" />
-</a>
-
-<br/><br/>
-
-<!-- =========================================================================
-     05 // THE ENGINE ROOM — PLANETARY ORBITAL CORE & VERIFIED TOOLCHAIN
-     ========================================================================= -->
-<img src="./assets/stack.svg?v=4" width="100%" alt="05 // The Engine Room — Planetary Orbital System & Verified Toolchain" />
-
-<br/><br/>
-
-<!-- =========================================================================
-     06 // SELECTED BUILDS — HIGH-IMPACT ARCHITECTURES
-     ========================================================================= -->
-<img src="./assets/selected-builds.svg?v=4" width="100%" alt="06 // Selected Builds — RESQ, GridShare, MednormAI, OpenRAG" />
-
-</div>
-
-<br/>
-
-<!-- =========================================================================
-     QUICK DIRECTORY // SELECTED BUILDS DIRECT REPOSITORY LINKS
-     ========================================================================= -->
-<div align="center">
-
-| System | Track / Focus | Architecture | Source Code |
-| :--- | :--- | :--- | :--- |
-| **SurakshaAI** | Flagship Platform • Spatial AI | FastAPI • MapLibre GL • Scikit-learn • PostGIS | [**View Repository →**](https://github.com/xnacro/SurakshaAI) |
-| **RESQ** | National Finalist • Relief Routing | Valhalla Engine • PostGIS Hazard SSOT • Python | [**View Repository →**](https://github.com/xnacro/RESQ) |
-| **GridShare** | IIT Guwahati Flagship • Microgrid | Distributed Coordination • Node.js • React | [**View Repository →**](https://github.com/xnacro/GridShare) |
-| **MednormAI** | HackMatrix 2.0 • Clinical Records | OCR • NLP Pipeline • Python • FastAPI | [**View Repository →**](https://github.com/xnacro/MednormAI) |
-| **OpenRAG** | Enterprise AI • Semantic Search | PyTorch • Transformers • Vector DB • LangChain | [**View Repository →**](https://github.com/xnacro/OpenRAG) |
-
-</div>
-
-<br/>
-
-### 🧪 Engineering Lab &amp; Real-Time Sandboxes
-
-Beyond flagship platforms, these repositories explore low-latency network primitives, distributed telematics, and foundational algorithms:
-
-- ⚡ **[Caralays](https://github.com/xnacro/Caralays)** — Real-time media mesh & communication engine exploring WebSockets, WebRTC, Socket.IO, STUN/TURN, and SDP/ICE signaling.
-- 🚚 **[TransitOps](https://github.com/xnacro/TransitOps)** — Fleet telematics & transport operations platform streamlining vehicle telemetry, trips, and automated maintenance.
-- 🐍 **[Python-Playground](https://github.com/xnacro/Python-Playground)** — Algorithmic logic, spatial heuristics, graph search, and performance-critical prototypes.
-- 🟨 **[Javascript-Playground](https://github.com/xnacro/Javascript-Playground)** — Asynchronous event loop profiling, microtask mechanics, and reactive UI state architectures.
-- ☕ **[Java-Playground](https://github.com/xnacro/Java-Playground)** — Object-oriented systems, concurrent multithreading, and memory-safe design patterns.
-
-<br/>
-
-<div align="center">
-
-<!-- =========================================================================
-     07 // BUILDER ID & CHRONOLOGICAL MILESTONES
-     ========================================================================= -->
-<img src="./assets/id-dashboard.svg?v=4" width="100%" alt="07 // Builder ID Specification Pass & Chronological Milestones" />
-
-<br/><br/>
-
-<!-- =========================================================================
-     08 // TRANSMISSION — CONNECT
-     ========================================================================= -->
-<img src="./assets/connect.svg?v=4" width="100%" alt="08 // Transmission — Let's Build Something" />
-
-<br/><br/>
-
-<!-- Verified Clickable Social Communication Channels -->
-<p align="center">
-  <a href="https://github.com/xnacro" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-xnacro-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://linkedin.com/in/prince-tiwari-727375328" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-Prince_Tiwari-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://instagram.com/am_princetiwari" target="_blank">
-    <img src="https://img.shields.io/badge/Instagram-@am_princetiwari-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
-  </a>
-  &nbsp;&nbsp;
-  <a href="mailto:businessofficialtech@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Direct_Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-</p>
-
-<sub>&copy; 2026 Prince Tiwari (<b>@xnacro</b>) &bull; Built with precision as a unified personal engineering operating system.</sub>
-
-</div>
+[Python](https://github.com/xnacro/Python-Playground) · [JavaScript](https://github.com/xnacro/Javascript-Playground) · [Java](https://github.com/xnacro/Java-Playground)

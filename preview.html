@@ -1,542 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prince Tiwari (@xnacro) — GitHub Profile V3 Premium System Preview</title>
-  
-  <!-- Exactly Two Font Families: Outfit (Display) & Plus Jakarta Sans (Clean Modern Sans) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prince Tiwari · GitHub profile preview</title>
   <style>
     :root {
-      --gh-bg: #0d1117;
-      --gh-canvas: #010409;
-      --gh-border: #30363d;
-      --gh-border-subtle: rgba(48, 54, 61, 0.6);
-      --gh-text: #c9d1d9;
-      --gh-text-muted: #8b949e;
-      --gh-heading: #f0f6fc;
-      --gh-link: #58a6ff;
-      --gh-btn-bg: #161b22;
-      --gh-accent-blue: #2f86ff;
-      --gh-accent-crimson: #ff3652;
-      --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color-scheme: light dark;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --background: light-dark(#fff, #0d1117);
+      --foreground: light-dark(#1f2328, #f0f6fc);
+      --border: light-dark(#d1d9e0, #3d444d);
+      --link: light-dark(#0969da, #4493f8);
     }
-
-    [data-theme="light"] {
-      --gh-bg: #ffffff;
-      --gh-canvas: #f6f8fa;
-      --gh-border: #d0d7de;
-      --gh-border-subtle: rgba(208, 215, 222, 0.6);
-      --gh-text: #24292f;
-      --gh-text-muted: #57606a;
-      --gh-heading: #1f2328;
-      --gh-link: #0969da;
-      --gh-btn-bg: #f3f4f6;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: var(--font-sans);
-      background-color: var(--gh-canvas);
-      color: var(--gh-text);
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      background: var(--background);
+      color: var(--foreground);
+      line-height: 1.5;
     }
 
-    /* Top Responsive Navigation & Simulation Toolbar */
-    .toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      width: 100%;
-      background: rgba(13, 17, 23, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--gh-border);
-      padding: 12px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+    main {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
     }
 
-    .toolbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .toolbar-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 14.5px;
-      letter-spacing: 0.5px;
-      color: #f0f6fc;
-    }
-
-    .toolbar-brand .dot-live {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--gh-accent-blue);
-      box-shadow: 0 0 10px rgba(47, 134, 255, 0.8);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(0.85); opacity: 0.5; }
-    }
-
-    .badge-v3 {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 20px;
-      background: rgba(47, 134, 255, 0.15);
-      border: 1px solid rgba(47, 134, 255, 0.4);
-      color: var(--gh-accent-blue);
-      letter-spacing: 0.8px;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 6px;
-      background: rgba(22, 27, 34, 0.8);
-      padding: 3px;
-      border-radius: 8px;
-      border: 1px solid var(--gh-border);
-    }
-
-    .btn {
-      background: transparent;
-      border: none;
-      color: var(--gh-text-muted);
-      padding: 6px 13px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      font-family: var(--font-sans);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn:hover {
-      color: var(--gh-heading);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .btn.active {
-      color: #ffffff;
-      background: var(--gh-accent-blue);
-      box-shadow: 0 2px 6px rgba(47, 134, 255, 0.35);
-    }
-
-    /* GitHub Profile Viewport Frame */
-    .viewport-wrapper {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      padding: 24px 16px 80px;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .github-frame {
-      width: 100%;
-      max-width: 980px;
-      background-color: var(--gh-bg);
-      border: 1px solid var(--gh-border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
-      transition: max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .github-header {
-      background-color: rgba(22, 27, 34, 0.8);
-      border-bottom: 1px solid var(--gh-border);
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      color: var(--gh-text-muted);
-    }
-
-    .github-breadcrumbs {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .github-breadcrumbs a {
-      color: var(--gh-link);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .markdown-body {
-      padding: 32px 36px 48px;
-      background-color: var(--gh-bg);
-    }
-
-    .markdown-body img {
-      max-width: 100%;
-      height: auto;
+    img {
       display: block;
-      margin-bottom: 24px;
-      border-radius: 12px;
-    }
-
-    /* Project Table */
-    .project-table-container {
       width: 100%;
-      overflow-x: auto;
-      margin: 28px 0;
-      border: 1px solid var(--gh-border);
-      border-radius: 10px;
-      background: rgba(13, 17, 23, 0.5);
+      height: auto;
     }
 
-    .project-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      text-align: left;
+    h1, h2 {
+      margin: 24px 0 16px;
+      padding-bottom: .3em;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.25;
     }
 
-    .project-table th {
-      background-color: rgba(22, 27, 34, 0.9);
-      color: var(--gh-heading);
-      padding: 12px 16px;
-      font-weight: 700;
-      border-bottom: 1px solid var(--gh-border);
-      font-family: var(--font-sans);
-    }
-
-    .project-table td {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--gh-border-subtle);
-      color: var(--gh-text);
-      font-family: var(--font-sans);
-    }
-
-    .project-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .project-table tr:hover {
-      background-color: rgba(255, 255, 255, 0.02);
-    }
-
-    .project-table a {
-      color: var(--gh-link);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    /* Lab repos section */
-    .lab-container {
-      margin: 28px 0;
-      padding: 22px 24px;
-      border: 1px solid var(--gh-border);
-      border-radius: 10px;
-      background: rgba(13, 17, 23, 0.6);
-    }
-
-    .lab-title {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--gh-heading);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .lab-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13px;
-    }
-
-    .lab-list li a {
-      color: var(--gh-link);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .social-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    @media (max-width: 768px) {
-      .toolbar { padding: 10px 16px; }
-      .markdown-body { padding: 22px 16px; }
-      .github-frame { border-radius: 0; }
-    }
+    a { color: var(--link); }
+    li + li { margin-top: .25em; }
   </style>
 </head>
-<body data-theme="dark">
+<body>
+  <main>
+    <picture>
+      <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/id-dashboard-mobile.svg#still">
+      <source media="(max-width: 767px)" srcset="./assets/id-dashboard-mobile.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/id-dashboard.svg#still">
+      <img src="./assets/id-dashboard.svg" width="896" alt="Prince Tiwari’s builder pass and timeline. 2024: full-stack development. 2025: applied machine learning and hackathons. 2026: second at Cognithon, finalist at India Innovates, and semifinalist at Flipkart GRiD. Now: building SurakshaAI.">
+    </picture>
 
-  <!-- =========================================================================
-       Top Responsive Simulation & Device Controls
-       ========================================================================= -->
-  <header class="toolbar">
-    <div class="toolbar-left">
-      <div class="toolbar-brand">
-        <div class="dot-live"></div>
-        <span>PRINCE TIWARI // GITHUB PROFILE V3</span>
-      </div>
-      <span class="badge-v3">FINAL POLISH &bull; PREMIUM SYSTEM</span>
-    </div>
+    <h1>Prince Tiwari</h1>
+    <p>I build web apps and work on problems involving maps, routing, and machine learning. My current project is <a href="https://surakshaai.org/">SurakshaAI</a>, a platform for mapping incidents and assessing local risks.</p>
+    <p><a href="https://linkedin.com/in/prince-tiwari-727375328">LinkedIn</a> · <a href="https://instagram.com/am_princetiwari">Instagram</a> · <a href="mailto:businessofficialtech@gmail.com">Email</a></p>
 
-    <!-- Responsive Device Switcher -->
-    <div class="btn-group">
-      <button class="btn active" id="btn-desktop" onclick="setMode('desktop')">🖥️ Desktop (980px)</button>
-      <button class="btn" id="btn-narrow" onclick="setMode('narrow')">💻 Tablet (768px)</button>
-      <button class="btn" id="btn-mobile" onclick="setMode('mobile')">📱 Mobile (390px)</button>
-      <button class="btn" id="btn-fluid" onclick="setMode('fluid')">🌐 Fluid (100%)</button>
-    </div>
+    <h2>Proof of work</h2>
+    <ul>
+      <li><strong><a href="https://github.com/xnacro/RESQ">RESQ</a></strong> — Routes disaster relief around road hazards using Valhalla and PostGIS.</li>
+      <li><strong><a href="https://github.com/xnacro/GridShare">GridShare</a></strong> — A microgrid coordination prototype.</li>
+      <li><strong><a href="https://github.com/xnacro/MednormAI">MednormAI</a></strong> — Turns scanned clinical documents into structured records using OCR and NLP. Built for HackMatrix 2.0 at IIT Patna.</li>
+      <li><strong><a href="https://github.com/xnacro/OpenRAG">OpenRAG</a></strong> — An experiment in semantic search.</li>
+      <li><strong><a href="https://github.com/xnacro/TransitOps">TransitOps</a></strong> — Tracks vehicles, trips, and maintenance. Built for the Odoo Hackathon.</li>
+      <li><strong><a href="https://github.com/xnacro/Caralays">Caralays</a></strong> — A playground for experimenting with WebRTC, WebSockets, and Socket.IO.</li>
+    </ul>
 
-    <!-- Theme & Animation Toggle -->
-    <div style="display: flex; gap: 8px; align-items: center;">
-      <div class="btn-group">
-        <button class="btn" id="btn-anim" onclick="toggleAnimation()">🪐 Animation: ON</button>
-      </div>
-      <div class="btn-group">
-        <button class="btn" onclick="toggleTheme()">🌓 Theme</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- =========================================================================
-       Main GitHub Profile Frame Simulation
-       ========================================================================= -->
-  <main class="viewport-wrapper">
-    <div class="github-frame" id="preview-frame">
-      
-      <!-- GitHub Frame Breadcrumb Header -->
-      <div class="github-header">
-        <div class="github-breadcrumbs">
-          <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor" style="color: #8b949e;">
-            <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h7a.25.25 0 0 1 .25.25v1.25a.25.25 0 0 1-.25.25h-7a.25.25 0 0 1-.25-.25Z"></path>
-          </svg>
-          <a href="https://github.com/xnacro">xnacro</a> / <strong>xnacro</strong> (README.md)
-        </div>
-        <div>
-          <span style="font-size: 11px; padding: 2px 10px; border-radius: 12px; background: rgba(47, 134, 255, 0.15); color: #2f86ff; border: 1px solid rgba(47, 134, 255, 0.4); font-weight: 700;">
-            Special Profile Repository
-          </span>
-        </div>
-      </div>
-
-      <!-- Markdown Article -->
-      <article class="markdown-body">
-        
-        <!-- 01 HERO SECTION -->
-        <div align="center">
-          <a href="https://github.com/xnacro">
-            <img id="img-hero" src="./assets/hero.svg?v=4" alt="Prince Tiwari — Software Engineer &amp; Builder" />
-          </a>
-
-          <br/>
-
-          <!-- 02 RECOGNITION (PLACED HIGH!) -->
-          <img id="img-achievements" src="./assets/achievements.svg?v=4" alt="02 // Verified Recognition — Cognithon 2nd, India Innovates Finalist, Flipkart GRiD Semi-Finalist, Surakshaai.org" />
-
-          <br/>
-
-          <!-- 03 NOW BUILDING -->
-          <img id="img-current" src="./assets/current-build.svg?v=4" alt="03 // Now Building — SurakshaAI Platform Sprint" />
-
-          <br/>
-
-          <!-- 04 FLAGSHIP SYSTEM (SURAKSHAAI) -->
-          <a href="https://github.com/xnacro/SurakshaAI">
-            <img id="img-flagship" src="./assets/flagship.svg?v=4" alt="04 // Flagship System — SurakshaAI Real-Time Safety Intelligence Platform" />
-          </a>
-
-          <br/>
-
-          <!-- 05 THE ENGINE ROOM (ORBITAL SYSTEM & FULL TECH STACK) -->
-          <img id="img-stack" src="./assets/stack.svg?v=4" alt="05 // The Engine Room — Planetary Orbital System &amp; Verified Toolchain" />
-
-          <br/>
-
-          <!-- 06 SELECTED BUILDS -->
-          <img id="img-builds" src="./assets/selected-builds.svg?v=4" alt="06 // Selected Builds — RESQ, GridShare, MednormAI, OpenRAG" />
-        </div>
-
-        <!-- QUICK DIRECTORY // SELECTED BUILDS REPOSITORY LINKS -->
-        <div class="project-table-container">
-          <table class="project-table">
-            <thead>
-              <tr>
-                <th>System</th>
-                <th>Track / Focus</th>
-                <th>Architecture</th>
-                <th>Source Code</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>SurakshaAI</strong></td>
-                <td>Flagship Platform • Spatial AI</td>
-                <td>FastAPI • MapLibre GL • Scikit-learn • PostGIS</td>
-                <td><a href="https://github.com/xnacro/SurakshaAI" target="_blank">View Repository &rarr;</a></td>
-              </tr>
-              <tr>
-                <td><strong>RESQ</strong></td>
-                <td>National Finalist • Relief Routing</td>
-                <td>Valhalla Engine • PostGIS Hazard SSOT • Python</td>
-                <td><a href="https://github.com/xnacro/RESQ" target="_blank">View Repository &rarr;</a></td>
-              </tr>
-              <tr>
-                <td><strong>GridShare</strong></td>
-                <td>IIT Guwahati Flagship • Microgrid</td>
-                <td>Distributed Coordination • Node.js • React</td>
-                <td><a href="https://github.com/xnacro/GridShare" target="_blank">View Repository &rarr;</a></td>
-              </tr>
-              <tr>
-                <td><strong>MednormAI</strong></td>
-                <td>HackMatrix 2.0 • Clinical Records</td>
-                <td>OCR • NLP Pipeline • Python • FastAPI</td>
-                <td><a href="https://github.com/xnacro/MednormAI" target="_blank">View Repository &rarr;</a></td>
-              </tr>
-              <tr>
-                <td><strong>OpenRAG</strong></td>
-                <td>Enterprise AI • Semantic Search</td>
-                <td>PyTorch • Transformers • Vector DB • LangChain</td>
-                <td><a href="https://github.com/xnacro/OpenRAG" target="_blank">View Repository &rarr;</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- LAB & EXPERIMENTS SECTION -->
-        <div class="lab-container">
-          <div class="lab-title">🧪 Engineering Lab &amp; Real-Time Sandboxes</div>
-          <p style="font-size: 13px; color: var(--gh-text-muted); margin-bottom: 12px;">
-            Foundational network protocols, real-time streaming engines, and CS algorithmic prototypes:
-          </p>
-          <ul class="lab-list">
-            <li>⚡ <a href="https://github.com/xnacro/Caralays" target="_blank">Caralays</a> — High-throughput real-time communication sandbox: WebSockets, WebRTC, Socket.IO, STUN/TURN, media mesh.</li>
-            <li>🚚 <a href="https://github.com/xnacro/TransitOps" target="_blank">TransitOps</a> — Fleet &amp; transport telematics platform streamlining vehicle trips, maintenance &amp; dispatch.</li>
-            <li>🐍 <a href="https://github.com/xnacro/Python-Playground" target="_blank">Python-Playground</a> — Algorithmic logic, spatial heuristics, graph search &amp; computational prototypes.</li>
-            <li>🟨 <a href="https://github.com/xnacro/Javascript-Playground" target="_blank">Javascript-Playground</a> — Asynchronous event loop profiling, microtask mechanics &amp; reactive UI state.</li>
-            <li>☕ <a href="https://github.com/xnacro/Java-Playground" target="_blank">Java-Playground</a> — Object-oriented systems, concurrent multithreading &amp; memory-safe design patterns.</li>
-          </ul>
-        </div>
-
-        <div align="center">
-          <!-- 07 BUILDER ID & TIMELINE -->
-          <img id="img-dashboard" src="./assets/id-dashboard.svg?v=4" alt="07 // Builder ID Specification Pass &amp; Chronological Milestones" />
-
-          <br/>
-
-          <!-- 08 CONNECT -->
-          <img id="img-connect" src="./assets/connect.svg?v=4" alt="08 // Transmission — Let's Build Something" />
-
-          <br/>
-
-          <div class="social-row">
-            <a href="https://github.com/xnacro" target="_blank">
-              <img src="https://img.shields.io/badge/GitHub-xnacro-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-            </a>
-            <a href="https://linkedin.com/in/prince-tiwari-727375328" target="_blank">
-              <img src="https://img.shields.io/badge/LinkedIn-Prince_Tiwari-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-            </a>
-            <a href="https://instagram.com/am_princetiwari" target="_blank">
-              <img src="https://img.shields.io/badge/Instagram-@am_princetiwari-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
-            </a>
-            <a href="mailto:businessofficialtech@gmail.com">
-              <img src="https://img.shields.io/badge/Email-Direct_Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-            </a>
-          </div>
-
-          <div style="margin-top: 24px; font-size: 12px; color: var(--gh-text-muted);">
-            &copy; 2026 Prince Tiwari (<strong>@xnacro</strong>) &bull; Built with precision as a unified personal engineering operating system.
-          </div>
-        </div>
-
-      </article>
-    </div>
+    <h2>Language playgrounds</h2>
+    <p><a href="https://github.com/xnacro/Python-Playground">Python</a> · <a href="https://github.com/xnacro/Javascript-Playground">JavaScript</a> · <a href="https://github.com/xnacro/Java-Playground">Java</a></p>
   </main>
-
-  <!-- Interactive Scripts -->
-  <script>
-    function setMode(mode) {
-      const frame = document.getElementById('preview-frame');
-      const buttons = document.querySelectorAll('.btn-group .btn');
-      buttons.forEach(b => {
-        if (b.id.startsWith('btn-desktop') || b.id.startsWith('btn-narrow') || b.id.startsWith('btn-mobile') || b.id.startsWith('btn-fluid')) {
-          b.classList.remove('active');
-        }
-      });
-
-      if (mode === 'desktop') {
-        frame.style.maxWidth = '980px';
-        document.getElementById('btn-desktop').classList.add('active');
-      } else if (mode === 'narrow') {
-        frame.style.maxWidth = '768px';
-        document.getElementById('btn-narrow').classList.add('active');
-      } else if (mode === 'mobile') {
-        frame.style.maxWidth = '390px';
-        document.getElementById('btn-mobile').classList.add('active');
-      } else if (mode === 'fluid') {
-        frame.style.maxWidth = '100%';
-        document.getElementById('btn-fluid').classList.add('active');
-      }
-    }
-
-    function toggleTheme() {
-      const current = document.body.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.body.setAttribute('data-theme', next);
-    }
-
-    let isAnimated = true;
-    function toggleAnimation() {
-      isAnimated = !isAnimated;
-      const btn = document.getElementById('btn-anim');
-      const stackImg = document.getElementById('img-stack');
-      const dashImg = document.getElementById('img-dashboard');
-      
-      if (isAnimated) {
-        btn.textContent = '🪐 Animation: ON';
-        stackImg.style.filter = 'none';
-        dashImg.style.filter = 'none';
-      } else {
-        btn.textContent = '⏸️ Animation: OFF (Static)';
-        stackImg.style.filter = 'contrast(1.05)';
-        dashImg.style.filter = 'contrast(1.05)';
-      }
-    }
-  </script>
 </body>
 </html>
