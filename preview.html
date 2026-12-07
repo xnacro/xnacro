@@ -41,34 +41,79 @@
     }
 
     a { color: var(--link); }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid var(--border); padding: 6px 12px; text-align: left; }
     li + li { margin-top: .25em; }
   </style>
 </head>
 <body>
   <main>
     <picture>
-      <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/id-dashboard-mobile.svg#still">
-      <source media="(max-width: 767px)" srcset="./assets/id-dashboard-mobile.svg">
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/id-dashboard.svg#still">
-      <img src="./assets/id-dashboard.svg" width="896" alt="Prince Tiwari’s builder pass and timeline. 2024: full-stack development. 2025: applied machine learning and hackathons. 2026: second at Cognithon, finalist at India Innovates, and semifinalist at Flipkart GRiD. Now: building SurakshaAI.">
+      <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/builder-journey-mobile.svg#still">
+      <source media="(max-width: 767px)" srcset="./assets/builder-journey-mobile.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/builder-journey.svg#still">
+      <img src="./assets/builder-journey.svg" width="896" alt="Prince Tiwari’s builder pass and timeline. 2024: full-stack development. 2025: applied machine learning and hackathons. 2026: second at Cognithon, finalist at India Innovates, and semifinalist at Flipkart GRiD. Now: building SurakshaAI.">
     </picture>
 
     <h1>Prince Tiwari</h1>
-    <p>I build web apps and work on problems involving maps, routing, and machine learning. My current project is <a href="https://surakshaai.org/">SurakshaAI</a>, a platform for mapping incidents and assessing local risks.</p>
-    <p><a href="https://linkedin.com/in/prince-tiwari-727375328">LinkedIn</a> · <a href="https://instagram.com/am_princetiwari">Instagram</a> · <a href="mailto:businessofficialtech@gmail.com">Email</a></p>
 
-    <h2>Proof of work</h2>
+    <p>I’m a software engineer working on maps, routing, and machine learning. In RESQ, the question was whether a relief truck could still use a road after a flood. In <a href="https://surakshaai.org/">SurakshaAI</a>, I’m working on showing people how risk changes along a route.</p>
+
+    <h2>Hackathon results</h2>
+
     <ul>
-      <li><strong><a href="https://github.com/xnacro/RESQ">RESQ</a></strong> — Routes disaster relief around road hazards using Valhalla and PostGIS.</li>
-      <li><strong><a href="https://github.com/xnacro/GridShare">GridShare</a></strong> — A microgrid coordination prototype.</li>
-      <li><strong><a href="https://github.com/xnacro/MednormAI">MednormAI</a></strong> — Turns scanned clinical documents into structured records using OCR and NLP. Built for HackMatrix 2.0 at IIT Patna.</li>
-      <li><strong><a href="https://github.com/xnacro/OpenRAG">OpenRAG</a></strong> — An experiment in semantic search.</li>
-      <li><strong><a href="https://github.com/xnacro/TransitOps">TransitOps</a></strong> — Tracks vehicles, trips, and maintenance. Built for the Odoo Hackathon.</li>
-      <li><strong><a href="https://github.com/xnacro/Caralays">Caralays</a></strong> — A playground for experimenting with WebRTC, WebSockets, and Socket.IO.</li>
+      <li><strong>2nd place · Cognithon</strong>, IIIT Bhagalpur.</li>
+      <li><strong>National finalist · India Innovates</strong>, for disaster relief technology.</li>
+      <li><strong>Semifinalist · Flipkart GRiD</strong>, engineering track.</li>
     </ul>
 
-    <h2>Language playgrounds</h2>
-    <p><a href="https://github.com/xnacro/Python-Playground">Python</a> · <a href="https://github.com/xnacro/Javascript-Playground">JavaScript</a> · <a href="https://github.com/xnacro/Java-Playground">Java</a></p>
+    <h2>What I’ve shipped</h2>
+
+    <h3><a href="https://surakshaai.org/">SurakshaAI</a> · Live platform</h3>
+
+    <p>I’m the founder and architect. SurakshaAI divides a map into small areas and assigns each a safety score. MapLibre displays the risk layers, a FastAPI service runs the models, and PostGIS stores the geographic data.</p>
+
+    <h3><a href="https://github.com/xnacro/RESQ">RESQ</a> · Disaster relief routing</h3>
+
+    <p>A route can look clear on a map even when a bridge is damaged. RESQ combines road and bridge hazard data in PostGIS and uses Valhalla to reroute deliveries around affected segments.</p>
+
+    <h3><a href="https://github.com/xnacro/GridShare">GridShare</a> · Community energy simulator</h3>
+
+    <p>Built for the IIT Guwahati Flagship Hackathon. It simulates a neighborhood with rooftop solar, batteries, and electric vehicles, then decides whether to store surplus power, trade it with a neighbor, or export it.</p>
+
+    <h3><a href="https://github.com/xnacro/MednormAI">MednormAI</a> · Clinical document processing</h3>
+
+    <p>Built for HackMatrix 2.0 at IIT Patna. It uses OCR and NLP to turn scanned lab reports and medical bills into structured records for billing and claims.</p>
+
+    <h3>More projects</h3>
+
+    <ul>
+      <li><strong><a href="https://github.com/xnacro/TransitOps">TransitOps</a></strong> tracks vehicles, trips, and maintenance in one place. Built for the Odoo Hackathon.</li>
+      <li><strong><a href="https://github.com/xnacro/OpenRAG">OpenRAG</a></strong> embeds and indexes documents so they can be searched by meaning.</li>
+      <li><strong><a href="https://github.com/xnacro/Caralays">Caralays</a></strong> is where I experiment with WebRTC media connections and WebSocket signaling.</li>
+    </ul>
+
+    <h2>Tech stack</h2>
+
+    <table>
+      <thead><tr><th>Area</th><th>Tools I use</th></tr></thead>
+      <tbody>
+        <tr><td>Languages</td><td>Python, TypeScript, JavaScript, SQL, C++, Java</td></tr>
+        <tr><td>Web and maps</td><td>React, Next.js, Tailwind CSS, MapLibre GL, Leaflet</td></tr>
+        <tr><td>APIs and real-time systems</td><td>FastAPI, Node.js, Redis, WebSockets</td></tr>
+        <tr><td>Spatial data and routing</td><td>PostgreSQL, PostGIS, GeoJSON, Valhalla</td></tr>
+        <tr><td>Machine learning and vision</td><td>scikit-learn, PyTorch, TensorFlow, OpenCV, NumPy, pandas</td></tr>
+        <tr><td>Language models and retrieval</td><td>Transformers, LangChain</td></tr>
+      </tbody>
+    </table>
+
+    <p>I keep smaller language experiments in my <a href="https://github.com/xnacro/Python-Playground">Python</a>, <a href="https://github.com/xnacro/Javascript-Playground">JavaScript</a>, and <a href="https://github.com/xnacro/Java-Playground">Java</a> playgrounds.</p>
+
+    <h2>Contact</h2>
+
+    <p>For engineering roles, hackathons, or questions about a project, email me at <a href="mailto:businessofficialtech@gmail.com">businessofficialtech@gmail.com</a>.</p>
+
+    <p><a href="https://linkedin.com/in/prince-tiwari-727375328">LinkedIn</a> · <a href="https://github.com/xnacro">GitHub</a> · <a href="https://instagram.com/am_princetiwari">Instagram</a></p>
   </main>
 </body>
 </html>

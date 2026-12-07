@@ -11,8 +11,8 @@ const milestones = [
 ];
 
 const layouts = [
-  { file: 'id-dashboard.svg', width: 896, height: 432, stage: [16, 16, 302, 400], pass: '', content: [363, 63], headingSize: 52 },
-  { file: 'id-dashboard-mobile.svg', width: 420, height: 714, stage: [12, 12, 396, 326], pass: 'translate(71 0) scale(.84)', content: [24, 359], headingSize: 42 },
+  { file: 'builder-journey.svg', width: 896, height: 432, stage: [16, 16, 302, 400], pass: '', content: [363, 63], headingSize: 52 },
+  { file: 'builder-journey-mobile.svg', width: 420, height: 714, stage: [12, 12, 396, 326], pass: 'translate(71 0) scale(.84)', content: [24, 359], headingSize: 42 },
 ];
 
 function builderPass() {
