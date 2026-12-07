@@ -60,73 +60,95 @@
 
     <h1>Prince Tiwari</h1>
 
-    <p>I’m a software engineer working on maps, routing, and machine learning. In RESQ, the question was whether a relief truck could still use a road after a flood. In <a href="https://surakshaai.org/">SurakshaAI</a>, I’m working on showing people how risk changes along a route.</p>
+    <p>I’m a full-stack developer, founder of SurakshaAI, and a computer science undergraduate specializing in AI and machine learning. I build the data pipelines behind maps and the interfaces people use to explore them. My projects range from routing relief vehicles around damaged roads to estimating building heights from a single image.</p>
 
-    <h2>Hackathon results</h2>
+    <h2>SurakshaAI · From incident reports to a street-level map</h2>
 
-    <picture>
-  <source media="(max-width: 767px)" srcset="./assets/honours-mobile.svg">
-  <img src="./assets/honours.svg" width="896" alt="Cognithon at IIIT Bhagalpur — 2nd place. India Innovates — national finalist for disaster relief technology. Flipkart GRiD — engineering track semifinalist.">
-</picture>
+    <p><strong>260+ people used SurakshaAI in its first week.</strong> As founder and lead developer, I designed the Dynamic Safety Index and built the path from a new report to a visible change on the map. A scheduled Node.js job reads RSS feeds, removes duplicate stories, classifies incidents, and writes them to MySQL.</p>
 
-    <h2>What I’ve shipped</h2>
-
-    <h3><a href="https://surakshaai.org/">SurakshaAI</a> · Live platform</h3>
-
-    <p>I’m the founder and architect. SurakshaAI divides a map into small areas and assigns each a safety score. MapLibre displays the risk layers, a FastAPI service runs the models, and PostGIS stores the geographic data.</p>
-
-    <h3><a href="https://github.com/xnacro/RESQ">RESQ</a> · Disaster relief routing</h3>
-
-    <p>A route can look clear on a map even when a bridge is damaged. RESQ combines road and bridge hazard data in PostGIS and uses Valhalla to reroute deliveries around affected segments.</p>
-
-    <h3><a href="https://github.com/xnacro/GridShare">GridShare</a> · Community energy simulator</h3>
-
-    <p>Built for the IIT Guwahati Flagship Hackathon. It simulates a neighborhood with rooftop solar, batteries, and electric vehicles, then decides whether to store surplus power, trade it with a neighbor, or export it.</p>
-
-    <h3><a href="https://github.com/xnacro/MednormAI">MednormAI</a> · Clinical document processing</h3>
-
-    <p>Built for HackMatrix 2.0 at IIT Patna. It uses OCR and NLP to turn scanned lab reports and medical bills into structured records for billing and claims.</p>
-
-    <h3>More projects</h3>
-
-    <ul>
-      <li><strong><a href="https://github.com/xnacro/TransitOps">TransitOps</a></strong> tracks vehicles, trips, and maintenance in one place. Built for the Odoo Hackathon.</li>
-      <li><strong><a href="https://github.com/xnacro/OpenRAG">OpenRAG</a></strong> embeds and indexes documents so they can be searched by meaning.</li>
-      <li><strong><a href="https://github.com/xnacro/Caralays">Caralays</a></strong> is where I experiment with WebRTC media connections and WebSocket signaling.</li>
-    </ul>
+    <p>The index combines those reports with historical crime data, road networks, nearby places, weather, and time of day. A Python service scores local grid cells. People can explore the risk heatmap, read community incident reports, or start a Guardian Mode session. I filed a patent application for the hyperlocal location intelligence system. <a href="https://surakshaai.org/">Open SurakshaAI</a></p>
 
     <h2>Tech stack</h2>
 
     <picture>
-  <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/toolkit-mobile.svg#still">
-  <source media="(max-width: 767px)" srcset="./assets/toolkit-mobile.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/toolkit.svg#still">
-  <img src="./assets/toolkit.svg" width="896" alt="My toolkit across languages, web and maps, APIs, spatial data, machine learning, and retrieval. The full tool list follows.">
-</picture>
+      <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/stack-atlas-mobile.svg#still">
+      <source media="(max-width: 767px)" srcset="./assets/stack-atlas-mobile.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/stack-atlas.svg#still">
+      <img src="./assets/stack-atlas.svg" width="896" alt="Three project workflows. SurakshaAI turns incident feeds into a Leaflet risk map. GridShare forecasts sunlight using a random forest. DepthWizard converts image features into a height field for Three.js.">
+    </picture>
+
     <details>
-      <summary>Tech stack in plain text</summary>
-      <table>
-      <thead><tr><th>Area</th><th>Tools I use</th></tr></thead>
-      <tbody>
-        <tr><td>Languages</td><td>Python, TypeScript, JavaScript, SQL, C++, Java</td></tr>
-        <tr><td>Web and maps</td><td>React, Next.js, Tailwind CSS, MapLibre GL, Leaflet</td></tr>
-        <tr><td>APIs and real-time systems</td><td>FastAPI, Node.js, Redis, WebSockets</td></tr>
-        <tr><td>Spatial data and routing</td><td>PostgreSQL, PostGIS, GeoJSON, Valhalla</td></tr>
-        <tr><td>Machine learning and vision</td><td>scikit-learn, PyTorch, TensorFlow, OpenCV, NumPy, pandas</td></tr>
-        <tr><td>Language models and retrieval</td><td>Transformers, LangChain</td></tr>
-      </tbody>
+    <summary>Browse the full toolkit</summary>
+
+    <table>
+    <thead><tr><th>Area</th><th>Tools</th></tr></thead>
+    <tbody>
+    <tr><td>Languages</td><td>Python, Java, JavaScript, TypeScript, SQL, PHP, C++</td></tr>
+    <tr><td>Applications and APIs</td><td>React, Next.js, Tailwind CSS, EJS, Node.js, Express, FastAPI, Spring Boot, Socket.IO, WebSockets</td></tr>
+    <tr><td>Storage and spatial data</td><td>MySQL, PostgreSQL, PostGIS, Redis, GeoJSON, OpenStreetMap, Valhalla</td></tr>
+    <tr><td>Maps and visualization</td><td>Leaflet, Mapbox, MapLibre GL, Chart.js, Three.js</td></tr>
+    <tr><td>Models and evaluation</td><td>scikit-learn, Prophet, PyTorch, TensorFlow, OpenCV, pandas, NumPy, pytest</td></tr>
+    <tr><td>Documents and retrieval</td><td>Tesseract OCR, pdfplumber, Transformers, LangChain</td></tr>
+    </tbody>
     </table>
+
     </details>
 
-    <p>I keep smaller language experiments in my <a href="https://github.com/xnacro/Python-Playground">Python</a>, <a href="https://github.com/xnacro/Javascript-Playground">JavaScript</a>, and <a href="https://github.com/xnacro/Java-Playground">Java</a> playgrounds.</p>
+    <h2>Selected engineering work</h2>
+
+    <h3>GridShare · 43.4% lower daytime solar forecast error</h3>
+
+    <p>GridShare simulates homes with solar panels, batteries, and electric vehicles. To decide whether to store, trade, or export surplus power, the simulator needs an estimate of the sunlight available next.</p>
+
+    <p>I compared a random forest with a simple forecast that repeats the last sunlight reading. On the <strong>held-out daytime data</strong>, the model cut mean absolute error for the next 15 minutes from <strong>41.66 to 23.58 W/m²</strong>, a <strong>43.4% reduction</strong>. <a href="https://github.com/xnacro/GridShare/blob/prince/docs/model_training/README.md">Model evaluation</a> · <a href="https://github.com/xnacro/GridShare">Code</a></p>
+
+    <h3>DepthWizard · Measuring height from one image</h3>
+
+    <p>I froze the DINOv2 image encoder and fine-tuned a depth decoder to predict elevation in meters. I then used the calibrated height field to build a Three.js flythrough that lets someone inspect the terrain from a new angle.</p>
+
+    <p>Compared with LiDAR across <strong>1,071 held-out GAMUS crops</strong> covering <strong>35.1 million reference pixels</strong>, the median absolute error was <strong>0.71 m</strong>. The <strong>4.47 m RMSE</strong> shows how much larger errors matter alongside the median.</p>
+
+    <h3>RESQ · Linking 408,986 hazard cells to a road network</h3>
+
+    <p>A flooded grid cell can contain a passable raised road. A moderate-risk cell can contain a damaged bridge. I worked on connecting the two scales. PostGIS links OpenStreetMap road segments to the cells they cross, and Valhalla uses segment costs when choosing a route.</p>
+
+    <p>The hazard layer covers <strong>408,986 cells at 500 m resolution</strong> across Assam and Meghalaya. Keeping the road graph separate makes it possible to update a segment’s routing cost as hazard evidence changes. <a href="https://github.com/xnacro/RESQ#why-both-a-grid-and-a-graph">Grid-to-road design and code</a></p>
+
+    <h3>UIDAI dashboard · Exploring roughly four million records</h3>
+
+    <p>I aggregated enrolment and update records in SQL, normalized place names, and cached the results as JSON. The dashboard lets a reader move from a national trend to a district heatmap without repeating the full aggregation on each click. Isolation Forest flags unusual update patterns, while Prophet forecasts demand. <a href="https://github.com/xnacro/UIDAI-Hackathon">Dashboard and methodology</a></p>
+
+    <h3>MedNormAI · From scanned bills to structured clinical records</h3>
+
+    <p>At HackMatrix 2.0, I co-built a five-stage pipeline for reports, discharge summaries, and itemized bills. It reads native PDF text or runs Tesseract on a scan, extracts clinical entities, maps them to standard codes, and exports FHIR R4 bundles. A rule-based fallback keeps extraction available when the model service is unavailable. <a href="https://github.com/xnacro/MednormAI">Project</a> · <a href="https://github.com/xnacro/MednormAI/blob/master/backend/tests/test_api.py">API and pipeline tests</a></p>
+
+    <h2>Hackathon results and leadership</h2>
+
+    <picture>
+      <source media="(max-width: 767px)" srcset="./assets/hackathon-results-mobile.svg">
+      <img src="./assets/hackathon-results.svg" width="896" alt="2nd place at Cognithon, national finalist at India Innovates, semifinalist at Flipkart GRiD, and 2nd runner-up at Avinya.">
+    </picture>
+
+    <p>I led the Cognithon team and presented SurakshaAI at the India Innovates national final. I’ve also mentored teams at two hackathons and helped organize InnovateX and the DPIIT Tejas India Hackathon.</p>
+
+    <h2>More from my repositories</h2>
+
+    <ul>
+      <li><strong>TransitOps</strong> brings bookings, vehicle maintenance, driver assignments, and trip expenses into one fleet workflow. <a href="https://github.com/xnacro/TransitOps">Project and demo</a></li>
+      <li><strong>e-Academics</strong> is my Java work on campus account access, with separate Spring Boot controllers, services, and repositories. <a href="https://github.com/xnacro/e-Academics/tree/main/server">Java backend</a></li>
+      <li><strong>Tejas Hackathon</strong> tracks eye closure and yawning across a time window to assess driver drowsiness. <a href="https://github.com/xnacro/Tejas-Hackathon/blob/main/ml/engine/temporal_analyzer.py">Temporal scoring code</a></li>
+      <li><strong>Caralays</strong> is my Node.js playground for authentication and real-time communication. I keep smaller algorithm exercises in my Java and Python repositories. <a href="https://github.com/xnacro/Caralays">Caralays</a> · <a href="https://github.com/xnacro/Java-Playground">Java</a> · <a href="https://github.com/xnacro/Python-Playground">Python</a> · <a href="https://github.com/xnacro?tab=repositories">All repositories</a></li>
+    </ul>
 
     <h2>Contact</h2>
 
-    <p>Have an engineering role in mind, a hackathon team to form, or a question about how RESQ handles routing? I’d be glad to hear from you.</p>
+    <p>I’d be glad to discuss full-stack or applied ML roles, especially work involving maps, public data, or computer vision.</p>
+
     <p>
-  <a href="mailto:businessofficialtech@gmail.com"><img src="./assets/email-prince.svg" width="170" height="46" alt="Email Prince"></a>
-  <a href="https://linkedin.com/in/prince-tiwari-727375328"><img src="./assets/linkedin-prince.svg" width="170" height="46" alt="Connect with Prince on LinkedIn"></a>
-</p>
+      <a href="mailto:businessofficialtech@gmail.com"><img src="./assets/email-prince.svg" width="170" height="46" alt="Email Prince"></a>
+      <a href="https://linkedin.com/in/prince-tiwari-727375328"><img src="./assets/linkedin-prince.svg" width="170" height="46" alt="Connect with Prince on LinkedIn"></a>
+    </p>
+
     <p><a href="mailto:businessofficialtech@gmail.com">businessofficialtech@gmail.com</a> · <a href="https://github.com/xnacro">GitHub</a> · <a href="https://instagram.com/am_princetiwari">Instagram</a></p>
   </main>
 </body>
