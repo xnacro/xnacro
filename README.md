@@ -9,23 +9,17 @@
 
 I’m a full-stack developer, founder of SurakshaAI, and a computer science undergraduate specializing in AI and machine learning. I build the data pipelines behind maps and the interfaces people use to explore them. My projects range from routing relief vehicles around damaged roads to estimating building heights from a single image.
 
-## SurakshaAI · From incident reports to a street-level map
-
-**260+ people used SurakshaAI in its first week.** As founder and lead developer, I designed the Dynamic Safety Index and built the path from a new report to a visible change on the map. A scheduled Node.js job reads RSS feeds, removes duplicate stories, classifies incidents, and writes them to MySQL.
-
-The index combines those reports with historical crime data, road networks, nearby places, weather, and time of day. A Python service scores local grid cells. People can explore the risk heatmap, read community incident reports, or start a Guardian Mode session. I filed a patent application for the hyperlocal location intelligence system. [Open SurakshaAI](https://surakshaai.org/)
-
 ## Tech stack
 
 <picture>
-  <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/stack-atlas-mobile.svg#still">
-  <source media="(max-width: 767px)" srcset="./assets/stack-atlas-mobile.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/stack-atlas.svg#still">
-  <img src="./assets/stack-atlas.svg" width="896" alt="Three project workflows. SurakshaAI turns incident feeds into a Leaflet risk map. GridShare forecasts sunlight using a random forest. DepthWizard converts image features into a height field for Three.js.">
+  <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/tech-orbit-mobile.svg#still">
+  <source media="(max-width: 767px)" srcset="./assets/tech-orbit-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/tech-orbit.svg#still">
+  <img src="./assets/tech-orbit.svg" width="896" alt="Prince Tiwari at the center of an animated tech stack. Technologies orbit his portrait in six color-coded groups. The complete list follows.">
 </picture>
 
 <details>
-<summary>Browse the full toolkit</summary>
+<summary>View the full tech stack as text</summary>
 
 | Area | Tools |
 | --- | --- |
@@ -37,6 +31,12 @@ The index combines those reports with historical crime data, road networks, near
 | Documents and retrieval | Tesseract OCR, pdfplumber, Transformers, LangChain |
 
 </details>
+
+## SurakshaAI · From incident reports to a street-level map
+
+**260+ people used SurakshaAI in its first week.** As founder and lead developer, I designed the Dynamic Safety Index and built the path from a new report to a visible change on the map. A scheduled Node.js job reads RSS feeds, removes duplicate stories, classifies incidents, and writes them to MySQL.
+
+The index combines those reports with historical crime data, road networks, nearby places, weather, and time of day. A Python service scores local grid cells. People can explore the risk heatmap, read community incident reports, or start a Guardian Mode session. I filed a patent application for the hyperlocal location intelligence system. [Open SurakshaAI](https://surakshaai.org/)
 
 ## Selected engineering work
 

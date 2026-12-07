@@ -168,7 +168,7 @@ function renderProfile({ width, height, stage, pass, content, headingSize }, tim
 }
 
 const timelineMarkup = timeline();
-await buildProfileSections(assets);
+await buildProfileSections(assets, portrait);
 await Promise.all(layouts.map(layout =>
   writeFile(new URL(layout.file, assets), renderProfile(layout, timelineMarkup)),
 ));

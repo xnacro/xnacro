@@ -1,4 +1,5 @@
 import { writeFile } from 'node:fs/promises';
+import { techOrbit } from './tech_orbit.mjs';
 
 const awards = [
   ['2nd place', 'Cognithon', 'IIIT Bhagalpur'],
@@ -34,66 +35,6 @@ function panel(width, height, title, contents) {
 `;
 }
 
-function stackPanel(compact) {
-  const systems = [
-    {
-      name: 'SurakshaAI', output: 'Map a safety signal',
-      tools: ['Node.js + MySQL ingest incidents.', 'scikit-learn scores grid cells.', 'Leaflet displays the risk layers.'],
-      drawing: `<g class="glyph" stroke-linejoin="round">
-        <path d="m24 79 44-60 56 13 37-14 67 35-46 42-72-18-44 20Z" fill="#263852"/>
-        <path d="m52 62 148 17M67 38l151 21M87 24l-52 67m88-59L75 94m83-73-49 56m82-40-38 51" opacity=".65"/>
-        <path d="m69 62 18-24 35 8-18 23Z" fill="#ac6e68" stroke="#e9a395"/>
-        <path class="accent" d="m38 77 38-16 25-11 50 16 37-17" stroke-width="3"/>
-        <circle cx="101" cy="50" r="5" fill="#ffd0ae"/></g>`,
-    },
-    {
-      name: 'GridShare', output: 'Forecast sunlight',
-      tools: ['A random forest predicts irradiance', '15 minutes ahead. Bars show daytime', 'mean absolute error in W/m².'],
-      drawing: `<g font-size="13"><text x="14" y="31">Last reading</text><text x="239" y="31" text-anchor="end">41.66</text>
-        <rect x="14" y="38" width="225" height="9" rx="4" fill="#8fa5d8"/>
-        <text x="14" y="75">Random forest</text><text x="239" y="75" text-anchor="end">23.58</text>
-        <rect x="14" y="82" width="127.35" height="9" rx="4" fill="#efa598"/></g>`,
-    },
-    {
-      name: 'DepthWizard', output: 'Reconstruct elevation',
-      tools: ['DINOv2 encodes a single image.', 'A DPT decoder estimates height.', 'Three.js renders the flythrough.'],
-      drawing: terrainMesh(),
-    },
-  ];
-  const width = compact ? 320 : 896;
-  const height = compact ? 829 : 285;
-  const cards = systems.map(({name, output, tools, drawing}, index) => {
-    const x = compact ? 32 : 22 + index * 296;
-    const y = compact ? 12 + index * 272 : 16;
-    const lines = tools.map((line, i) => `<text x="0" y="${196 + i * 20}" font-size="14" class="detail">${line}</text>`);
-    return `<g transform="translate(${x} ${y})">
-      <text x="0" y="18" font-size="13" font-weight="650" style="fill:#f1ad9f">${name}</text>
-      <text x="0" y="50" font-size="24" class="label">${output}</text>
-      <g transform="translate(0 64)">
-        <rect width="256" height="108" rx="8" fill="#182235" stroke="#526078"/>
-        <rect width="256" height="108" rx="8" fill="url(#grid)"/>${drawing}
-      </g>
-      ${lines.join('\n      ')}
-    </g>`;
-  });
-  return panel(width, height, 'How three projects use the stack', cards.join('\n  '));
-}
-
-// Project a small illustrative height field onto an isometric grid.
-function terrainMesh() {
-  function point(x, y) {
-    const hill = 42 * Math.exp(-((x - 4) ** 2 + (y - 3) ** 2) / 4);
-    return `${128 + (x - y) * 14},${(32 + (x + y) * 4 - hill).toFixed(1)}`;
-  }
-  const lines = [];
-  for (let i = 0; i <= 7; i++) {
-    const axis = Array.from({ length: 8 }, (_, j) => j);
-    lines.push(`<polyline points="${axis.map(j => point(i, j)).join(' ')}"/>`);
-    lines.push(`<polyline stroke="#aebfed" points="${axis.map(j => point(j, i)).join(' ')}"/>`);
-  }
-  return `<g fill="none" stroke="#e99f91" stroke-width="1.5">${lines.join('')}</g>`;
-}
-
 function awardPanel(compact) {
   const width = compact ? 380 : 896;
   const height = compact ? awards.length * 84 : 125;
@@ -117,9 +58,9 @@ function contactButton(label, glyph) {
   <text x="49" y="29" class="label" font-size="16">${label}</text>`);
 }
 
-export async function buildProfileSections(assets) {
+export async function buildProfileSections(assets, portrait) {
   const files = [
-    ['stack-atlas.svg', stackPanel(false)], ['stack-atlas-mobile.svg', stackPanel(true)],
+    ['tech-orbit.svg', techOrbit(false, portrait)], ['tech-orbit-mobile.svg', techOrbit(true, portrait)],
     ['hackathon-results.svg', awardPanel(false)], ['hackathon-results-mobile.svg', awardPanel(true)],
     ['email-prince.svg', contactButton('Email Prince', '<rect x="1" y="4" width="22" height="16" rx="3"/><path class="accent" d="m2 6 10 7L22 6"/>')],
     ['linkedin-prince.svg', contactButton('LinkedIn', '<rect x="1" y="1" width="22" height="22" rx="4"/><path d="M7 10v8m5-8v8m0-5c0-4 6-4 6 0v5"/><circle cx="7" cy="6.5" r=".8"/>')],
