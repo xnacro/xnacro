@@ -118,7 +118,7 @@ function contactButton(label, glyph, primary = false) {
 
 export async function buildProfileSections(assets, portrait) {
   const files = [
-    ['skill-badges.svg', skillAxes(false, portrait)], ['skill-badges-mobile.svg', skillAxes(true, portrait)],
+    ['skill-circuit.svg', skillAxes(false, portrait)], ['skill-circuit-mobile.svg', skillAxes(true, portrait)],
     ['competition-results.svg', awardPanel(false)], ['competition-results-mobile.svg', awardPanel(true)],
     ['contact-email.svg', contactButton('Email me', '<rect x="1" y="4" width="22" height="16" rx="3"/><path d="m2 6 10 7L22 6"/>', true)],
     ['contact-linkedin.svg', contactButton('LinkedIn', '<rect x="1" y="1" width="22" height="22" rx="4"/><path d="M7 10v8m5-8v8m0-5c0-4 6-4 6 0v5"/><circle cx="7" cy="6.5" r=".8"/>')],

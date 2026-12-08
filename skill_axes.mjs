@@ -27,15 +27,15 @@ function layoutBadges(skills, available, compact) {
   const badgeHeight = compact ? 22 : 26;
   const gap = compact ? 4 : 6;
   let x = 0, y = 0;
-  const badges = skills.map(name => {
+  const badges = skills.map((name, index) => {
     // Monospace labels give predictable wrapping in a self-contained SVG.
     const width = Math.ceil(name.length * fontSize * .62) + (compact ? 12 : 18);
     if (x > 0 && x + width > available) {
       x = 0;
       y += badgeHeight + gap;
     }
-    const badge = `<g class="badge" transform="translate(${x} ${y})">
-      <rect width="${width}" height="${badgeHeight}" rx="6" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".43"/>
+    const badge = `<g class="badge" transform="translate(${x} ${y})" style="--stagger:${index * 65}ms">
+      <rect class="badge-light" width="${width}" height="${badgeHeight}" rx="6" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".43"/>
       <text x="${width / 2}" y="${badgeHeight / 2}" dy=".34em" class="skill" text-anchor="middle" font-size="${fontSize}">${name}</text>
     </g>`;
     x += width + gap;
@@ -44,7 +44,7 @@ function layoutBadges(skills, available, compact) {
   return { height: y + badgeHeight, svg: badges.join('\n      ') };
 }
 
-function circuit(cx, cy, rim, endX, endY, color, index, compact) {
+function circuit(cx, cy, rim, endX, endY, color, delay, compact) {
   const sx = Math.sign(endX - cx), sy = Math.sign(endY - cy);
   const x = cx + sx * rim * Math.SQRT1_2;
   const y = cy + sy * rim * Math.SQRT1_2;
@@ -53,7 +53,6 @@ function circuit(cx, cy, rim, endX, endY, color, index, compact) {
   const dy = Math.abs(endY - y) - (compact ? 10 : 0);
   const diagonal = Math.min(dx, dy);
   const route = `M${x} ${y} h${sx * (dx - diagonal)} v${sy * (dy - diagonal)} l${sx * diagonal} ${sy * diagonal} L${endX} ${endY}`;
-  const delay = `--delay:-${index * 1.05}s`;
   const angle = Math.atan2(sy, sx) * 180 / Math.PI;
   return {
     trace: `<g fill="none" stroke="${color}" stroke-linecap="round" stroke-linejoin="round" style="${delay}">
@@ -63,7 +62,10 @@ function circuit(cx, cy, rim, endX, endY, color, index, compact) {
       <path class="spark" d="${route}" pathLength="100" stroke="#F4F8FF"/>
     </g>`,
     sockets: `<g stroke="${color}" style="${delay}">
-      <circle cx="${cx}" cy="${cy}" r="${rim}" fill="none" stroke-width="2.4" pathLength="100" stroke-dasharray="12 88" transform="rotate(${angle - 21.6} ${cx} ${cy})"/>
+      <g transform="rotate(${angle - 21.6} ${cx} ${cy})" fill="none" stroke-linecap="round">
+        <circle cx="${cx}" cy="${cy}" r="${rim}" stroke-width="2.2" pathLength="100" stroke-dasharray="12 88"/>
+        <circle class="launch" cx="${cx}" cy="${cy}" r="${rim}" stroke-width="7" pathLength="100" stroke-dasharray="12 88"/>
+      </g>
       <circle cx="${x}" cy="${y}" r="3.3" fill="#141F30" stroke-width="1.7"/>
       <circle class="arrival" cx="${endX}" cy="${endY}" r="8" fill="none" stroke-width="2"/>
       <circle cx="${endX}" cy="${endY}" r="4.3" fill="#172132" stroke-width="1.7"/>
@@ -84,7 +86,7 @@ export function skillAxes(compact, portrait) {
   const gutter = compact ? 122 : 22;
   const height = 2 * margin + topHeight + gutter + bottomHeight;
   const cx = width / 2, cy = margin + topHeight + gutter / 2;
-  const radius = compact ? 32 : 51;
+  const radius = compact ? 32 : 55;
   const rim = radius + 12;
   const connectors = [];
   const cards = axes.map(({ label, color, mark }, i) => {
@@ -94,9 +96,18 @@ export function skillAxes(compact, portrait) {
     const y = top ? margin : height - margin - boxHeight;
     const endX = compact ? x + boxWidth / 2 : x + (left ? boxWidth : 0);
     const endY = compact ? y + (top ? boxHeight : 0) : y + boxHeight / 2;
-    connectors.push(circuit(cx, cy, rim, endX, endY, color, i, compact));
-    return `<g class="axis" transform="translate(${x} ${y})">
+    const delay = `--delay:${i * 3 - 12}s`;
+    connectors.push(circuit(cx, cy, rim, endX, endY, color, delay, compact));
+    // Enter along the edge and distribute the signal along the header, clear of the labels.
+    const side = left ? boxWidth - 4 : 4;
+    const entry = compact ? `M${boxWidth / 2} ${top ? boxHeight : 0} v${top ? -4 : 4} H${side}` : `M${endX - x} ${endY - y} H${side}`;
+    const bus = `${entry} V${badgeTop - 6} H${left ? indent : boxWidth - indent}`;
+    return `<g class="axis" transform="translate(${x} ${y})" style="${delay}">
       <rect x=".5" y=".5" width="${boxWidth - 1}" height="${boxHeight - 1}" rx="10" fill="#1A2433" stroke="#445268"/>
+      <g fill="none" stroke="${color}" stroke-linecap="round" stroke-linejoin="round">
+        <path d="${bus}" stroke-opacity=".22"/>
+        <path d="${bus}" class="bus-pulse" pathLength="100" stroke-width="2"/>
+      </g>
       <g transform="translate(${indent} 12) scale(.77)" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">${mark}</g>
       <text x="${indent + 26}" y="28" class="heading" fill="${color}">${label}</text>
       <g transform="translate(${indent} ${badgeTop})" color="${color}">${layouts[i].svg}</g>
@@ -109,20 +120,34 @@ export function skillAxes(compact, portrait) {
     text { font-family: system-ui, "Segoe UI", sans-serif; }
     .heading { font-size: ${compact ? 14 : 19}px; font-weight: 700; }
     .skill { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; fill: #EDF1F7; }
-    .signal, .spark, .arrival { opacity: 0; }
+    .signal, .spark, .arrival, .launch, .bus-pulse { opacity: 0; }
     .signal { stroke-width: 4; stroke-dasharray: 12 120; }
     .spark { stroke-width: 2; stroke-dasharray: 3 129; }
+    .bus-pulse { stroke-dasharray: 20 110; }
     @media (prefers-reduced-motion: no-preference) {
-      .signal, .spark { animation: travel 4.2s var(--delay) linear infinite; }
-      .arrival { animation: receive 4.2s var(--delay) linear infinite; }
+      .launch { animation: send 12s var(--delay) ease-in-out infinite; }
+      .signal, .spark { animation: travel 12s var(--delay) linear infinite; }
+      .arrival { animation: receive 12s var(--delay) ease-out infinite; }
+      .bus-pulse { animation: distribute 12s var(--delay) linear infinite; }
+      .badge-light { animation: acknowledge 12s calc(var(--delay) + var(--stagger)) ease-in-out infinite; }
     }
-    svg:target .signal, svg:target .spark, svg:target .arrival { animation: none; }
+    svg:target * { animation: none; }
     @keyframes travel {
       0% { opacity: 0; stroke-dashoffset: 12; }
-      12%, 63% { opacity: .95; }
-      76%, 100% { opacity: 0; stroke-dashoffset: -100; }
+      2%, 9% { opacity: .95; }
+      11%, 100% { opacity: 0; stroke-dashoffset: -100; }
     }
-    @keyframes receive { 0%, 63%, 95%, 100% { opacity: 0; } 77% { opacity: .65; } }
+    @keyframes send { 0%, 8%, 100% { opacity: 0; } 2.5% { opacity: .42; } }
+    @keyframes receive { 0%, 9%, 18%, 100% { opacity: 0; } 11.5% { opacity: .72; } }
+    @keyframes distribute {
+      0%, 10% { opacity: 0; stroke-dashoffset: 20; }
+      12%, 16% { opacity: .9; }
+      19%, 100% { opacity: 0; stroke-dashoffset: -100; }
+    }
+    @keyframes acknowledge {
+      0%, 14%, 21%, 100% { fill-opacity: .07; stroke-opacity: .43; }
+      17% { fill-opacity: .24; stroke-opacity: .98; }
+    }
   </style>
   <defs>
     <radialGradient id="night"><stop stop-color="#2A3952"/><stop offset="1" stop-color="#121A26"/></radialGradient>
