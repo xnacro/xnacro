@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 360 204" width="360" height="204" role="img" aria-labelledby="title">
+  <title id="title">DepthWizard</title>
+  <style>
+  text { font-family: system-ui, "Segoe UI", sans-serif; fill: #f4f4f2; }
+  .label { font-weight: 650; }
+  .detail { fill: #c1cbdc; }
+  .accent { stroke: #f0a195; }
+  .glyph { fill: none; stroke: #afc1f2; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: no-preference) {
+    .glyph .accent { animation: highlight 1.4s ease-out both; }
+  }
+  svg:target .accent { animation: none; }
+  @keyframes highlight { 0%, 100% { opacity: 1; } 35% { opacity: .4; } }
+</style>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#222d40"/><stop offset=".65" stop-color="#161d29"/><stop offset="1" stop-color="#1a202b"/></linearGradient>
+    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#acbce0" stroke-opacity=".14"/></pattern>
+  </defs>
+  <rect x=".5" y=".5" width="359" height="203" rx="14" fill="url(#surface)" stroke="#47546a"/>
+  <text x="18" y="32" font-size="24" class="label">DepthWizard</text>
+    <text x="18" y="57" font-size="16" style="fill:#efac9e">0.71 m median absolute height error</text>
+    <g transform="translate(34 72) scale(1.14)">
+      <rect width="256" height="108" rx="8" fill="#172130" stroke="#46536b"/>
+      <rect width="256" height="108" rx="8" fill="url(#grid)"/>
+      <g fill="none" stroke="#e99f91" stroke-width="1.5"><polyline points="128,31.9 114,35.7 100,39.4 86,43.2 72,47.4 58,51.7 44,55.9 30,60.0"/><polyline stroke="#aebfed" points="128,31.9 142,35.5 156,38.4 170,40.6 184,43.6 198,48.6 212,54.4 226,59.5"/><polyline points="142,35.5 128,38.4 114,40.6 100,43.6 86,48.6 72,54.4 58,59.5 44,63.9"/><polyline stroke="#aebfed" points="114,35.7 128,38.4 142,38.3 156,36.0 170,36.5 184,44.0 198,54.3 212,62.4"/><polyline points="156,38.4 142,38.3 128,36.0 114,36.5 100,44.0 86,54.3 72,62.4 58,67.7"/><polyline stroke="#aebfed" points="100,39.4 114,40.6 128,36.0 142,26.5 156,23.3 170,34.5 184,52.0 198,64.6"/><polyline points="170,40.6 156,36.0 142,26.5 128,23.3 114,34.5 100,52.0 86,64.6 72,71.4"/><polyline stroke="#aebfed" points="86,43.2 100,43.6 114,36.5 128,23.3 142,18.0 156,31.3 170,52.5 184,67.6"/><polyline points="184,43.6 170,36.5 156,23.3 142,18.0 128,31.3 114,52.5 100,67.6 86,75.2"/><polyline stroke="#aebfed" points="72,47.4 86,48.6 100,44.0 114,34.5 128,31.3 142,42.5 156,60.0 170,72.6"/><polyline points="198,48.6 184,44.0 170,34.5 156,31.3 142,42.5 128,60.0 114,72.6 100,79.4"/><polyline stroke="#aebfed" points="58,51.7 72,54.4 86,54.3 100,52.0 114,52.5 128,60.0 142,70.3 156,78.4"/><polyline points="212,54.4 198,54.3 184,52.0 170,52.5 156,60.0 142,70.3 128,78.4 114,83.7"/><polyline stroke="#aebfed" points="44,55.9 58,59.5 72,62.4 86,64.6 100,67.6 114,72.6 128,78.4 142,83.5"/><polyline points="226,59.5 212,62.4 198,64.6 184,67.6 170,72.6 156,78.4 142,83.5 128,87.9"/><polyline stroke="#aebfed" points="30,60.0 44,63.9 58,67.7 72,71.4 86,75.2 100,79.4 114,83.7 128,87.9"/></g>
+    </g>
+</svg>

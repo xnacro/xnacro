@@ -44,7 +44,9 @@
     summary { cursor: pointer; }
     details { margin: 12px 0; }
     a { color: var(--link); }
-    table { border-collapse: collapse; }
+    table { border-collapse: collapse; max-width: 100%; margin: 0 0 16px; }
+    td { vertical-align: top; }
+    td > p:last-child { margin-bottom: 6px; }
     th, td { border: 1px solid var(--border); padding: 6px 12px; text-align: left; }
     li + li { margin-top: .25em; }
   </style>
@@ -60,15 +62,15 @@
 
     <h1>Prince Tiwari</h1>
 
-    <p>I’m a full-stack developer, founder of SurakshaAI, and a computer science undergraduate specializing in AI and machine learning. I build the data pipelines behind maps and the interfaces people use to explore them. My projects range from routing relief vehicles around damaged roads to estimating building heights from a single image.</p>
+    <p>I’m a full-stack developer, founder of SurakshaAI, and a computer science undergraduate specializing in AI and machine learning. I build mapping tools for public safety and train models for forecasting and computer vision.</p>
 
     <h2>Tech stack</h2>
 
     <picture>
-      <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/tech-orbit-mobile.svg#still">
-      <source media="(max-width: 767px)" srcset="./assets/tech-orbit-mobile.svg">
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/tech-orbit.svg#still">
-      <img src="./assets/tech-orbit.svg" width="896" alt="Prince Tiwari at the center of an animated tech stack. Technologies orbit his portrait in six color-coded groups. The complete list follows.">
+      <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/stack-ring-mobile.svg#still">
+      <source media="(max-width: 767px)" srcset="./assets/stack-ring-mobile.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/stack-ring.svg#still">
+      <img src="./assets/stack-ring.svg" width="896" alt="Six labeled technology groups orbit the portrait. Expand the directory below to read every tool at once.">
     </picture>
 
     <details>
@@ -88,39 +90,65 @@
 
     </details>
 
-    <h2>SurakshaAI · From incident reports to a street-level map</h2>
+    <h2>Selected projects</h2>
 
-    <p><strong>260+ people used SurakshaAI in its first week.</strong> As founder and lead developer, I designed the Dynamic Safety Index and built the path from a new report to a visible change on the map. A scheduled Node.js job reads RSS feeds, removes duplicate stories, classifies incidents, and writes them to MySQL.</p>
+    <table>
+    <tr><td>
+    <picture>
+      <source media="(max-width: 767px)" srcset="./assets/surakshaai-project-mobile.svg">
+      <img src="./assets/surakshaai-project.svg" width="100%" alt="SurakshaAI. 260+ users in its first week. Illustration of a route crossing a risk grid.">
+    </picture>
+    <p>I designed the Dynamic Safety Index. Node.js filters duplicate incident reports into MySQL, and a Python service combines them with road, weather, and time-of-day data to score each map cell.</p>
+    <p>People can explore the risk map in Leaflet or start a Guardian Mode session. I filed a patent application for the underlying system.</p>
+    <p><a href="https://surakshaai.org/">Explore SurakshaAI</a></p>
+    </td></tr>
+    </table>
 
-    <p>The index combines those reports with historical crime data, road networks, nearby places, weather, and time of day. A Python service scores local grid cells. People can explore the risk heatmap, read community incident reports, or start a Guardian Mode session. I filed a patent application for the hyperlocal location intelligence system. <a href="https://surakshaai.org/">Open SurakshaAI</a></p>
+    <table>
+    <tr><td>
+    <picture>
+      <source media="(max-width: 767px)" srcset="./assets/gridshare-project-mobile.svg">
+      <img src="./assets/gridshare-project.svg" width="100%" alt="GridShare. Daytime forecast error fell 43.4%. Mean absolute error was 41.66 W/m² for the last reading and 23.58 W/m² for the random forest.">
+    </picture>
+    <p>GridShare simulates whether a neighborhood should store, trade, or export surplus solar power. I compared a random forest that predicts sunlight 15 minutes ahead with a baseline that repeats the last reading.</p>
+    <p>The chart shows mean absolute error in W/m² on held-out daytime readings.</p>
+    <p><a href="https://github.com/xnacro/GridShare/blob/prince/docs/model_training/README.md">Read the evaluation</a> · <a href="https://github.com/xnacro/GridShare">Repository</a></p>
+    </td></tr>
+    </table>
 
-    <h2>Selected engineering work</h2>
+    <table>
+    <tr><td>
+    <picture>
+      <source media="(max-width: 767px)" srcset="./assets/depthwizard-project-mobile.svg">
+      <img src="./assets/depthwizard-project.svg" width="100%" alt="DepthWizard. Median absolute height error of 0.71 m. Illustration of a reconstructed elevation surface.">
+    </picture>
+    <p>I froze the DINOv2 image encoder, fine-tuned a DPT decoder to estimate elevation in meters, and built a Three.js flythrough of the resulting terrain.</p>
+    <p>I evaluated it against 35.1 million LiDAR reference pixels across 1,071 held-out GAMUS crops. Root mean square error was 4.47 m, reflecting the larger misses.</p>
+    </td></tr>
+    </table>
 
-    <h3>GridShare · 43.4% lower daytime solar forecast error</h3>
+    <h3>Routing, analytics, and document processing</h3>
 
-    <p>GridShare simulates homes with solar panels, batteries, and electric vehicles. To decide whether to store, trade, or export surplus power, the simulator needs an estimate of the sunlight available next.</p>
+    <table>
+    <thead><tr><th>Project</th><th>What I built</th></tr></thead>
+    <tbody>
+    <tr><td><strong><a href="https://github.com/xnacro/RESQ#why-both-a-grid-and-a-graph">RESQ</a></strong></td><td>A relief-routing engine covering <strong>408,986 hazard cells</strong> at 500 m resolution across Assam and Meghalaya. PostGIS links cells to individual road segments so Valhalla can distinguish a damaged bridge from a passable road nearby.</td></tr>
+    <tr><td><strong><a href="https://github.com/xnacro/UIDAI-Hackathon">UIDAI dashboard</a></strong></td><td>District heatmaps and demand forecasts from <strong>roughly four million enrolment and update records</strong>. I normalized place names, aggregated the records in SQL, and cached the results as JSON so each click can reuse that work.</td></tr>
+    <tr><td><strong><a href="https://github.com/xnacro/MednormAI">MedNormAI</a></strong></td><td>At HackMatrix 2.0, I co-built a <strong>five-stage pipeline</strong> that turns clinical PDFs and scans into coded FHIR R4 records. Tesseract handles scanned pages, and rule-based extraction keeps the pipeline usable when the model service is unavailable. <a href="https://github.com/xnacro/MednormAI/blob/master/backend/tests/test_api.py">Pipeline tests</a></td></tr>
+    </tbody>
+    </table>
 
-    <p>I compared a random forest with a simple forecast that repeats the last sunlight reading. On the <strong>held-out daytime data</strong>, the model cut mean absolute error for the next 15 minutes from <strong>41.66 to 23.58 W/m²</strong>, a <strong>43.4% reduction</strong>. <a href="https://github.com/xnacro/GridShare/blob/prince/docs/model_training/README.md">Model evaluation</a> · <a href="https://github.com/xnacro/GridShare">Code</a></p>
+    <details>
+    <summary>More repositories and language playgrounds</summary>
 
-    <h3>DepthWizard · Measuring height from one image</h3>
+    <ul>
+      <li><a href="https://github.com/xnacro/TransitOps">TransitOps</a> manages fleet bookings, driver assignments, maintenance, and expenses.</li>
+      <li><a href="https://github.com/xnacro/e-Academics/tree/main/server">e-Academics</a> handles campus account access with Java and Spring Boot.</li>
+      <li><a href="https://github.com/xnacro/Tejas-Hackathon/blob/main/ml/engine/temporal_analyzer.py">Tejas Hackathon</a> uses eye closure and yawning over time to flag driver drowsiness.</li>
+      <li><a href="https://github.com/xnacro/Caralays">Caralays</a> is my Node.js authentication playground. I keep algorithm exercises in <a href="https://github.com/xnacro/Java-Playground">Java</a> and <a href="https://github.com/xnacro/Python-Playground">Python</a>.</li>
+    </ul>
 
-    <p>I froze the DINOv2 image encoder and fine-tuned a depth decoder to predict elevation in meters. I then used the calibrated height field to build a Three.js flythrough that lets someone inspect the terrain from a new angle.</p>
-
-    <p>Compared with LiDAR across <strong>1,071 held-out GAMUS crops</strong> covering <strong>35.1 million reference pixels</strong>, the median absolute error was <strong>0.71 m</strong>. The <strong>4.47 m RMSE</strong> shows how much larger errors matter alongside the median.</p>
-
-    <h3>RESQ · Linking 408,986 hazard cells to a road network</h3>
-
-    <p>A flooded grid cell can contain a passable raised road. A moderate-risk cell can contain a damaged bridge. I worked on connecting the two scales. PostGIS links OpenStreetMap road segments to the cells they cross, and Valhalla uses segment costs when choosing a route.</p>
-
-    <p>The hazard layer covers <strong>408,986 cells at 500 m resolution</strong> across Assam and Meghalaya. Keeping the road graph separate makes it possible to update a segment’s routing cost as hazard evidence changes. <a href="https://github.com/xnacro/RESQ#why-both-a-grid-and-a-graph">Grid-to-road design and code</a></p>
-
-    <h3>UIDAI dashboard · Exploring roughly four million records</h3>
-
-    <p>I aggregated enrolment and update records in SQL, normalized place names, and cached the results as JSON. The dashboard lets a reader move from a national trend to a district heatmap without repeating the full aggregation on each click. Isolation Forest flags unusual update patterns, while Prophet forecasts demand. <a href="https://github.com/xnacro/UIDAI-Hackathon">Dashboard and methodology</a></p>
-
-    <h3>MedNormAI · From scanned bills to structured clinical records</h3>
-
-    <p>At HackMatrix 2.0, I co-built a five-stage pipeline for reports, discharge summaries, and itemized bills. It reads native PDF text or runs Tesseract on a scan, extracts clinical entities, maps them to standard codes, and exports FHIR R4 bundles. A rule-based fallback keeps extraction available when the model service is unavailable. <a href="https://github.com/xnacro/MednormAI">Project</a> · <a href="https://github.com/xnacro/MednormAI/blob/master/backend/tests/test_api.py">API and pipeline tests</a></p>
+    </details>
 
     <h2>Hackathon results and leadership</h2>
 
@@ -130,15 +158,6 @@
     </picture>
 
     <p>I led the Cognithon team and presented SurakshaAI at the India Innovates national final. I’ve also mentored teams at two hackathons and helped organize InnovateX and the DPIIT Tejas India Hackathon.</p>
-
-    <h2>More from my repositories</h2>
-
-    <ul>
-      <li><strong>TransitOps</strong> brings bookings, vehicle maintenance, driver assignments, and trip expenses into one fleet workflow. <a href="https://github.com/xnacro/TransitOps">Project and demo</a></li>
-      <li><strong>e-Academics</strong> is my Java work on campus account access, with separate Spring Boot controllers, services, and repositories. <a href="https://github.com/xnacro/e-Academics/tree/main/server">Java backend</a></li>
-      <li><strong>Tejas Hackathon</strong> tracks eye closure and yawning across a time window to assess driver drowsiness. <a href="https://github.com/xnacro/Tejas-Hackathon/blob/main/ml/engine/temporal_analyzer.py">Temporal scoring code</a></li>
-      <li><strong>Caralays</strong> is my Node.js playground for authentication and real-time communication. I keep smaller algorithm exercises in my Java and Python repositories. <a href="https://github.com/xnacro/Caralays">Caralays</a> · <a href="https://github.com/xnacro/Java-Playground">Java</a> · <a href="https://github.com/xnacro/Python-Playground">Python</a> · <a href="https://github.com/xnacro?tab=repositories">All repositories</a></li>
-    </ul>
 
     <h2>Contact</h2>
 
