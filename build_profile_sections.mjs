@@ -1,9 +1,9 @@
 import { writeFile } from 'node:fs/promises';
-import { techOrbit } from './tech_orbit.mjs';
+import { skillAxes } from './skill_axes.mjs';
 
 const awards = [
   ['2nd place', 'Cognithon', 'IIIT Bhagalpur'],
-  ['National finalist', 'India Innovates', 'Disaster relief technology'],
+  ['National finalist', 'India Innovates', 'Bharat Mandapam, New Delhi'],
   ['Semifinalist', 'Flipkart GRiD', 'Engineering track'],
   ['2nd runner-up', 'Avinya', 'IIT Guwahati'],
 ];
@@ -100,23 +100,30 @@ function awardPanel(compact) {
       <path d="M21 ${compact ? 18 : 23}v13" stroke="${i ? '#aec1f1' : '#e99183'}" stroke-width="3"/>
       <text x="31" y="${compact ? 29 : 34}" style="fill:${i ? '#c2cff2' : '#f2ab9e'}" font-size="14" font-weight="650">${place}</text>
       <text x="19" y="${compact ? 53 : 70}" class="label" font-size="${compact ? 21 : 23}">${event}</text>
-      <text x="20" y="${compact ? 72 : 96}" class="detail" font-size="15">${context}</text>
+      <text x="20" y="${compact ? 72 : 96}" class="detail" font-size="${compact ? 15 : 13.5}">${context}</text>
     </g>`;
   });
   return panel(width, height, 'Hackathon results', entries.join('\n  '));
 }
 
-function contactButton(label, glyph) {
-  return panel(170, 46, label, `<g transform="translate(15 11)" class="glyph">${glyph}</g>
-  <text x="49" y="29" class="label" font-size="16">${label}</text>`);
+function contactButton(label, glyph, primary = false) {
+  const ink = primary ? '#211C24' : '#E4EAF6';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="112" height="44" viewBox="0 0 112 44" role="img" aria-label="${label}">
+  <rect x=".5" y=".5" width="111" height="43" rx="9" fill="${primary ? '#EBA397' : '#1A2433'}" stroke="${primary ? '#F5BBAF' : '#52627D'}"/>
+  <g transform="translate(9 12) scale(.82)" fill="none" stroke="${ink}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${glyph}</g>
+  <text x="34" y="28" font-family="system-ui, Segoe UI, sans-serif" font-size="15" font-weight="650" fill="${ink}">${label}</text>
+</svg>
+`;
 }
 
 export async function buildProfileSections(assets, portrait) {
   const files = [
-    ['stack-ring.svg', techOrbit(false, portrait)], ['stack-ring-mobile.svg', techOrbit(true, portrait)],
-    ['hackathon-results.svg', awardPanel(false)], ['hackathon-results-mobile.svg', awardPanel(true)],
-    ['email-prince.svg', contactButton('Email Prince', '<rect x="1" y="4" width="22" height="16" rx="3"/><path class="accent" d="m2 6 10 7L22 6"/>')],
-    ['linkedin-prince.svg', contactButton('LinkedIn', '<rect x="1" y="1" width="22" height="22" rx="4"/><path d="M7 10v8m5-8v8m0-5c0-4 6-4 6 0v5"/><circle cx="7" cy="6.5" r=".8"/>')],
+    ['skill-axes.svg', skillAxes(false, portrait)], ['skill-axes-mobile.svg', skillAxes(true, portrait)],
+    ['competition-results.svg', awardPanel(false)], ['competition-results-mobile.svg', awardPanel(true)],
+    ['contact-email.svg', contactButton('Email me', '<rect x="1" y="4" width="22" height="16" rx="3"/><path d="m2 6 10 7L22 6"/>', true)],
+    ['contact-linkedin.svg', contactButton('LinkedIn', '<rect x="1" y="1" width="22" height="22" rx="4"/><path d="M7 10v8m5-8v8m0-5c0-4 6-4 6 0v5"/><circle cx="7" cy="6.5" r=".8"/>')],
+    ['contact-github.svg', contactButton('GitHub', '<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="17" cy="5" r="2.5"/><path d="M6 8v8m11-8c0 6-9 6-11 8"/>')],
+    ['contact-instagram.svg', contactButton('Instagram', '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.7"/><circle cx="18" cy="6" r=".7"/>')],
   ];
   for (const project of projects) {
     const name = project.name.toLowerCase();

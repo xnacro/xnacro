@@ -1,0 +1,85 @@
+// The four main branches use the technical skills listed on Prince's résumé.
+const axes = [
+  {
+    label: 'Languages', color: '#F2AD9F',
+    mark: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-3 16"/>',
+    lines: ['JavaScript (ES6+)', 'Python · SQL', 'PHP · Java'],
+  },
+  {
+    label: 'Frontend', color: '#ABC8F8',
+    mark: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20m-14 1v9"/>',
+    lines: ['React · Next.js', 'HTML5 · CSS3', 'Tailwind CSS', 'Chart.js · Three.js'],
+  },
+  {
+    label: 'Backend', color: '#8CD4BD',
+    mark: '<rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h2m-2 11h2"/>',
+    lines: ['Node.js · Express.js', 'FastAPI · Spring Boot', 'REST APIs · JWT auth', 'Socket.IO'],
+  },
+  {
+    label: 'Machine learning', color: '#CEB4F0',
+    mark: '<path d="m5 16 7-10 7 10H5Z"/><g fill="#1B2637"><circle cx="5" cy="16" r="2.4"/><circle cx="12" cy="6" r="2.4"/><circle cx="19" cy="16" r="2.4"/></g>',
+    lines: ['scikit-learn · pandas', 'NumPy · Prophet', 'Random Forest', 'Isolation Forest', 'DINOv2 · NLP / OCR'],
+  },
+];
+
+export function skillAxes(compact, portrait) {
+  const width = compact ? 360 : 896;
+  const height = compact ? 422 : 360;
+  const cx = width / 2, cy = height / 2;
+  const margin = compact ? 10 : 20;
+  const boxWidth = compact ? 165 : 285;
+  const boxHeight = compact ? 156 : 150;
+  const radius = compact ? 28 : 51;
+  const connectors = [];
+  const cards = axes.map(({ label, color, mark, lines }, i) => {
+    const left = i % 2 === 0, top = i < 2;
+    const x = left ? margin : width - margin - boxWidth;
+    const y = top ? margin : height - margin - boxHeight;
+    const endX = compact ? x + boxWidth / 2 : x + (left ? boxWidth : 0);
+    const endY = compact ? y + (top ? boxHeight : 0) : y + boxHeight / 2;
+    const path = `M${cx} ${cy} L${endX} ${endY}`;
+    connectors.push(`<g fill="none" stroke="${color}">
+      <path d="${path}" stroke-opacity=".5" stroke-width="1.5"/>
+      <path class="signal" d="${path}" pathLength="100" style="animation-delay:${i * -.9}s"/>
+    </g>`);
+    const indent = compact ? 12 : 18;
+    const text = lines.map((line, n) => `<text class="skill" x="${indent}" y="${(compact ? 55 : 53) + n * 19}">${line}</text>`);
+    return `<g class="axis" transform="translate(${x} ${y})">
+      <rect x=".5" y=".5" width="${boxWidth - 1}" height="${boxHeight - 1}" rx="10" fill="#1A2433" stroke="#445268"/>
+      <g transform="translate(${indent} 12) scale(.77)" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">${mark}</g>
+      <text x="${indent + 26}" y="28" class="heading" fill="${color}">${label}</text>
+      ${text.join('\n      ')}
+    </g>`;
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" id="still" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">
+  <title id="title">Prince Tiwari’s tech stack</title>
+  <desc id="desc">Four separate axes connect Prince to languages, frontend, backend, and machine learning. The full skills directory follows in the profile.</desc>
+  <style>
+    text { font-family: system-ui, "Segoe UI", sans-serif; }
+    .heading { font-size: ${compact ? 14 : 19}px; font-weight: 700; }
+    .skill { font-size: ${compact ? 13.5 : 15}px; fill: #D4DDEC; }
+    .signal { opacity: 0; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 7 114; }
+    @media (prefers-reduced-motion: no-preference) { .signal { animation: travel 5s ease-in-out infinite; } }
+    svg:target .signal { animation: none; }
+    @keyframes travel {
+      0% { opacity: 0; stroke-dashoffset: 8; }
+      16%, 66% { opacity: .9; }
+      85%, 100% { opacity: 0; stroke-dashoffset: -100; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="night"><stop stop-color="#2A3952"/><stop offset="1" stop-color="#121A26"/></radialGradient>
+    <clipPath id="face"><circle r="${radius}"/></clipPath>
+  </defs>
+  <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="15" fill="url(#night)" stroke="#47556B"/>
+  ${connectors.join('\n  ')}
+  ${cards.join('\n  ')}
+  <g transform="translate(${cx} ${cy})">
+    <circle r="${radius + 6}" fill="#1B2535" stroke="#92A4C2"/>
+    <circle r="${radius}" fill="#344561"/>
+    <image href="data:image/webp;base64,${portrait}" x="-${radius * 1.12}" y="-${radius * 1.08}" width="${radius * 2.24}" height="${radius * 2.24}" clip-path="url(#face)"/>
+    <circle r="${radius}" fill="none" stroke="#D4B5AE"/>
+  </g>
+</svg>
+`;
+}

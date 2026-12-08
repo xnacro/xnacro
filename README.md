@@ -12,23 +12,24 @@ I’m a full-stack developer, founder of SurakshaAI, and a computer science unde
 ## Tech stack
 
 <picture>
-  <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/stack-ring-mobile.svg#still">
-  <source media="(max-width: 767px)" srcset="./assets/stack-ring-mobile.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/stack-ring.svg#still">
-  <img src="./assets/stack-ring.svg" width="896" alt="Six labeled technology groups orbit the portrait. Expand the directory below to read every tool at once.">
+  <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/skill-axes-mobile.svg#still">
+  <source media="(max-width: 767px)" srcset="./assets/skill-axes-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/skill-axes.svg#still">
+  <img src="./assets/skill-axes.svg" width="896" alt="Four separate axes connect Prince’s portrait to languages, frontend, backend, and machine learning. The full skills list follows.">
 </picture>
 
 <details>
-<summary>View the full tech stack as text</summary>
+<summary>Full skills list</summary>
 
-| Area | Tools |
+| Area | Skills |
 | --- | --- |
-| Languages | Python, Java, JavaScript, TypeScript, SQL, PHP, C++ |
-| Applications and APIs | React, Next.js, Tailwind CSS, EJS, Node.js, Express, FastAPI, Spring Boot, Socket.IO, WebSockets |
-| Storage and spatial data | MySQL, PostgreSQL, PostGIS, Redis, GeoJSON, OpenStreetMap, Valhalla |
-| Maps and visualization | Leaflet, Mapbox, MapLibre GL, Chart.js, Three.js |
-| Models and evaluation | scikit-learn, Prophet, PyTorch, TensorFlow, OpenCV, pandas, NumPy, pytest |
-| Documents and retrieval | Tesseract OCR, pdfplumber, Transformers, LangChain |
+| Languages | JavaScript (ES6+), Python, SQL, PHP, Java |
+| Frontend | React, Next.js, HTML5, CSS3, Tailwind CSS, Chart.js, Three.js, responsive UI |
+| Backend | Node.js, Express.js, FastAPI, Spring Boot, REST APIs, JWT auth, Socket.IO |
+| Machine learning and data | scikit-learn, pandas, NumPy, Random Forest, Isolation Forest, Prophet, depth estimation (DINOv2), NLP / OCR |
+| Databases | MySQL, PostgreSQL / PostGIS, MongoDB (familiar) |
+| Geospatial | Leaflet.js, Mapbox, GeoJSON, OpenStreetMap, spatial grids, heatmaps |
+| Engineering tools and practice | Git, GitHub, pytest, DSA, WebRTC (learning) |
 
 </details>
 
@@ -90,19 +91,19 @@ I’m a full-stack developer, founder of SurakshaAI, and a computer science unde
 ## Hackathon results and leadership
 
 <picture>
-  <source media="(max-width: 767px)" srcset="./assets/hackathon-results-mobile.svg">
-  <img src="./assets/hackathon-results.svg" width="896" alt="2nd place at Cognithon, national finalist at India Innovates, semifinalist at Flipkart GRiD, and 2nd runner-up at Avinya.">
+  <source media="(max-width: 767px)" srcset="./assets/competition-results-mobile.svg">
+  <img src="./assets/competition-results.svg" width="896" alt="2nd place at Cognithon, national finalist at India Innovates at Bharat Mandapam, New Delhi, semifinalist at Flipkart GRiD, and 2nd runner-up at Avinya.">
 </picture>
 
-I led the Cognithon team and presented SurakshaAI at the India Innovates national final. I’ve also mentored teams at two hackathons and helped organize InnovateX and the DPIIT Tejas India Hackathon.
+I led the Cognithon team and presented SurakshaAI at the India Innovates 2026 national final at Bharat Mandapam, New Delhi. I’ve also mentored teams at two hackathons and helped organize InnovateX and the DPIIT Tejas India Hackathon.
 
 ## Contact
 
 I’d be glad to discuss full-stack or applied ML roles, especially work involving maps, public data, or computer vision.
 
 <p>
-  <a href="mailto:businessofficialtech@gmail.com"><img src="./assets/email-prince.svg" width="170" height="46" alt="Email Prince"></a>
-  <a href="https://linkedin.com/in/prince-tiwari-727375328"><img src="./assets/linkedin-prince.svg" width="170" height="46" alt="Connect with Prince on LinkedIn"></a>
+  <a href="mailto:businessofficialtech@gmail.com"><img src="./assets/contact-email.svg" width="112" height="44" alt="Email Prince at businessofficialtech@gmail.com"></a>
+  <a href="https://linkedin.com/in/prince-tiwari-727375328"><img src="./assets/contact-linkedin.svg" width="112" height="44" alt="Connect on LinkedIn"></a>
+  <a href="https://github.com/xnacro"><img src="./assets/contact-github.svg" width="112" height="44" alt="View GitHub profile"></a>
+  <a href="https://instagram.com/am_princetiwari"><img src="./assets/contact-instagram.svg" width="112" height="44" alt="View Instagram profile"></a>
 </p>
-
-[businessofficialtech@gmail.com](mailto:businessofficialtech@gmail.com) · [GitHub](https://github.com/xnacro) · [Instagram](https://instagram.com/am_princetiwari)
