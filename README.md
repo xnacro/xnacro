@@ -12,10 +12,10 @@ I’m a full-stack developer, founder of SurakshaAI, and a computer science unde
 ## Tech stack
 
 <picture>
-  <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/skill-axes-mobile.svg#still">
-  <source media="(max-width: 767px)" srcset="./assets/skill-axes-mobile.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/skill-axes.svg#still">
-  <img src="./assets/skill-axes.svg" width="896" alt="Four separate axes connect Prince’s portrait to languages, frontend, backend, and machine learning. The full skills list follows.">
+  <source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="./assets/skill-badges-mobile.svg#still">
+  <source media="(max-width: 767px)" srcset="./assets/skill-badges-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/skill-badges.svg#still">
+  <img src="./assets/skill-badges.svg" width="896" alt="Four separate axes connect Prince’s portrait to languages, frontend, backend, and machine learning. The full skills list follows.">
 </picture>
 
 <details>
