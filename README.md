@@ -7,7 +7,13 @@
 
 # Prince Tiwari
 
-I’m a full-stack developer, founder of SurakshaAI, and a computer science undergraduate specializing in AI and machine learning. I build mapping tools for public safety and train models for forecasting and computer vision.
+Full-stack developer and founder of **SurakshaAI**.
+
+## About me
+
+I study computer science with a focus on AI and machine learning. My favorite part of full-stack work is being able to follow one question all the way from the data feed to the screen.
+
+While building SurakshaAI, I had to decide what the map should show when three news outlets cover the same incident. Counting every headline could make a street look riskier simply because it got more coverage. I built a check for duplicate reports into the feed before those reports reach the map.
 
 ## Tech stack
 
